@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SKIP_LINK_TARGET } from "@/lib/a11y";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,15 +32,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <a href={`#${SKIP_LINK_TARGET}`} className="skip-link">
+          Skip to content
+        </a>
         <header className="topbar">
           <Link href="/" className="brand">◆ TypeSafe Classifier</Link>
-          <nav>
+          <nav aria-label="Primary">
             {nav.map((n) => (
               <Link key={n.href} href={n.href}>{n.label}</Link>
             ))}
           </nav>
         </header>
-        <main className="container">{children}</main>
+        <main id={SKIP_LINK_TARGET} className="container" tabIndex={-1}>{children}</main>
       </body>
     </html>
   );

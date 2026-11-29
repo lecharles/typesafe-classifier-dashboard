@@ -113,15 +113,28 @@ export default function Home() {
         Structured classification modeled on typesafe.ai&apos;s Choice / Score / Noul primitives,
         powered by the Vercel AI Gateway.
       </p>
-      <div className="home-cards">
+      {/* 11-29 a11y pass: the gallery is a REAL list of LEVEL sections —
+          screen readers get a count and an in-page heading, keyboard users
+          get every card as one clean link (no nested focus traps).
+          ul/li, not role="listitem" on the anchor: an explicit listitem
+          role would STEAL the link role from the card — a list must wrap
+          its links, never replace them. */}
+      <h2 id="gallery-heading" className="sr-only">Dashboard gallery — 17 levels</h2>
+      <ul className="home-cards" aria-labelledby="gallery-heading">
         {cards.map((c) => (
-          <Link key={c.href} href={c.href} className="card">
-            <div className="num">{c.num}</div>
-            <h3>{c.title}</h3>
-            <p className="muted" style={{ margin: 0, fontSize: 14 }}>{c.body}</p>
-          </Link>
+          <li key={c.href}>
+            <Link
+              href={c.href}
+              className="card"
+              aria-label={`${c.num}: ${c.title} — open`}
+            >
+              <div className="num" aria-hidden="true">{c.num}</div>
+              <h3 aria-hidden="true">{c.title}</h3>
+              <p className="muted" aria-hidden="true" style={{ margin: 0, fontSize: 14 }}>{c.body}</p>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
