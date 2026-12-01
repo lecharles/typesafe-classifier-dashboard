@@ -251,3 +251,53 @@ describe("December train — armed from the calendar, nothing invented", () => {
     expect(calendarRows().length).toBe(31);
   });
 });
+
+describe("December extension of the C ledger — shipped statuses, with teeth", () => {
+  // The arming table (docs/COMMIT-TRAIN-DECEMBER.md) is the all-TODO
+  // snapshot, pinned above; shipped statuses ride THIS ledger's December
+  // extension. These contracts keep that extension honest: ids must be
+  // real armed rows, SHIPPED rows must carry a 7-hex commit and a PT
+  // date, and the ledger can never double-light or invent a row.
+  const extensionRows = () =>
+    tableRows(read("docs/COMMIT-TRAIN-C.md"), "C-12\\d\\d")
+      .filter((cells) => /^C-12\d\d$/.test(cells[0]))
+      .map((cells) => ({
+        id: cells[0],
+        status: cells[cells.length - 3],
+        commit: cells[cells.length - 2],
+        date: cells[cells.length - 1],
+      }));
+
+  it("C-1201 is the extension's opening row, SHIPPED with a hash + PT date", () => {
+    const rows = extensionRows();
+    expect(rows.length).toBeGreaterThanOrEqual(1);
+    const c1201 = rows.find((r) => r.id === "C-1201");
+    expect(c1201, "C-1201 must ride the December extension").toBeDefined();
+    expect(c1201!.status).toBe("SHIPPED");
+    expect(c1201!.commit).toMatch(/^[0-9a-f]{7}$/);
+    expect(c1201!.date).toMatch(/^2026-12-\d\d$/);
+  });
+
+  it("extension ids are UNIQUE, ASCENDING, and all exist in the arming doc", () => {
+    const rows = extensionRows();
+    const ids = rows.map((r) => r.id);
+    expect(new Set(ids).size, "a row can never be lit twice").toBe(ids.length);
+    expect([...ids].sort()).toEqual(ids); // train order: never out of sequence
+    const armed = new Set(
+      tableRows(read("docs/COMMIT-TRAIN-DECEMBER.md"), "12-\\d\\d").map((r) => r[1]),
+    );
+    for (const id of ids) {
+      expect(armed.has(id), `${id} is not an armed row — the extension cannot invent`);
+    }
+  });
+
+  it("every extension row: honest status, and SHIPPED ⇒ 7-hex + 2026-12 PT date", () => {
+    for (const { id, status, commit, date } of extensionRows()) {
+      expect(["SHIPPED", "BLOCKED", "SWAPPED"], `${id} status`).toContain(status);
+      if (status === "SHIPPED") {
+        expect(commit, `${id} commit`).toMatch(/^[0-9a-f]{7}$/);
+        expect(date, `${id} date`).toMatch(/^2026-12-\d\d$/);
+      }
+    }
+  });
+});

@@ -23,6 +23,8 @@ for ln in lines:
         if not in_table:
             header = cells
             in_table = True
+        elif cells == header:
+            continue  # repeated header row (e.g. the December extension table)
         else:
             rows.append(cells)
 
