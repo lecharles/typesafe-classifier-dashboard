@@ -13,3 +13,6 @@ coverage/
 data/*.db
 data/*.db-wal
 data/*.db-shm
+
+# Vercel (C-1201 one-click deploy prep) — local CLI state, never in git
+.vercel/

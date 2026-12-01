@@ -185,6 +185,21 @@ npm run build   # typecheck + production build
 > Tip: don't run `npm run build` while `npm run dev` is running — the build rewrites `.next`
 > and breaks the dev server until restart.
 
+## Deploy
+
+**One-click (Vercel):**
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flecharles%2Ftypesafe-classifier-dashboard&project-name=typesafe-classifier-dashboard&env=AI_GATEWAY_API_KEY%2CTYPESAFE_API_BASE%2CTYPESAFE_API_KEY%2CJEV_MODEL%2CCLASSIFIER_PROVIDER%2CCLASSIFIER_MODEL%2CYOUTUBE_API_KEY%2CRESULTS_DB_PATH&envDescription=One%20key%20covers%20both%20backends%20(AI%20Gateway).%20Everything%20else%20is%20optional%3B%20without%20keys%20the%20hub%20still%20builds%20and%20every%20lane%20refuses%20honestly.&envLink=https%3A%2F%2Fgithub.com%2Flecharles%2Ftypesafe-classifier-dashboard%2Fblob%2Fmain%2F.env.example)
+
+Paste `AI_GATEWAY_API_KEY` (+ `TYPESAFE_API_BASE=https://ai-gateway.vercel.sh/typesafe`
+for real Jev) and the hub builds and runs. Node 22 is pinned via `engines`, the batch
+routes declare `runtime`/`maxDuration` themselves, and the SQLite results store
+auto-flips to `/tmp` on serverless (per-instance, ephemeral — the durable store is the
+VPS). Runbook, caveats, and post-deploy checks: [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md).
+
+**Self-host (the VPS way):** `next build` + `next start` behind `launch-8094.sh`,
+keys sourced from `~/secrets/*.env` — never in git.
+
 ## Roadmap
 
 The Jev-expertise plan lives in [docs/ROADMAP-V2.md](docs/ROADMAP-V2.md) (experience upgrades, dev views, use-case gallery). The original backlog remains in [docs/ROADMAP.md](docs/ROADMAP.md). Highlights:

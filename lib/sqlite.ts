@@ -35,6 +35,7 @@
 import { createRequire } from "node:module";
 import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 
@@ -114,11 +115,24 @@ type Row = {
  * Connection management.
  * ------------------------------------------------------------------ */
 
-/** RESULTS_DB_PATH wins (tests + the deploy can point the store anywhere). */
+/**
+ * RESULTS_DB_PATH wins (tests + the deploy can point the store anywhere).
+ *
+ * C-1201 (one-click Vercel deploy prep): a serverless function's filesystem
+ * is READ-ONLY except /tmp, so the VPS default `data/results.db` cannot
+ * open there — every batch POST would surface persistError forever. When the
+ * runtime announces itself (VERCEL=1, set at build AND invoke on Vercel),
+ * the store's home flips to $TMPDIR/jev-results.db. The honest trade rides
+ * docs/DEPLOY-VERCEL.md: on serverless the store is per-instance and
+ * ephemeral; the VPS (:8094) stays the durable deployment.
+ */
 export function resultsDbPath(): string {
   const env = process.env.RESULTS_DB_PATH;
   if (env && env.trim()) {
     return isAbsolute(env) ? env : resolve(process.cwd(), env);
+  }
+  if (process.env.VERCEL) {
+    return join(tmpdir(), "jev-results.db");
   }
   return join(process.cwd(), "data", "results.db");
 }
