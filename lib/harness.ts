@@ -4,6 +4,20 @@ import { BATCH_LADDER } from "@/lib/dispatch";
 import { emails, type Email } from "@/data/emails";
 import { videos, type Video } from "@/data/youtube";
 import { EMAIL_QUESTIONS, YOUTUBE_QUESTIONS } from "@/data/questions";
+import { bsQuestions, buildBsCorpus } from "@/lib/bs";
+import { chatQuestions, buildChatCorpus } from "@/lib/chat";
+import { entityQuestions, buildEntityCorpus } from "@/lib/entities";
+import { memoryQuestions, curateState } from "@/lib/memory";
+import { memoryCandidates } from "@/data/memory-candidates";
+import { extractQuestions, extractState, detectCandidates } from "@/lib/extract";
+import { extractionCorpus } from "@/data/extraction-corpus";
+import {
+  buildCalibrationTable,
+  calPointsFromItems,
+  type CalibrationTable,
+  type HarnessDerivation,
+} from "@/lib/calibration";
+import type { ExportRow } from "@/lib/export";
 import type { Answer, ClassifyResult, Provider, Question, Usage } from "@/lib/schema";
 
 /**
@@ -11,26 +25,56 @@ import type { Answer, ClassifyResult, Provider, Question, Usage } from "@/lib/sc
  *
  * Runs the SAME state through BOTH backends — the real TypeSafe/Jev System
  * One API and the primitives emulated over the Vercel AI Gateway — and lets
- * CODE (lib/compare's answersMatch, never a free-model "do these agree?"
- * call) decide per question whether they match. The headline number is the
+ * CODE (lib/compare's answersMatch, never a free-model "do these agree?")
+ * decide per question whether they match. The headline number is the
  * agreement rate: how much of the app's behavior survives swapping the
  * emulated primitives for the real API.
  *
+ * HARNESS v2 (C-1205, 12-05 row): agreement + calibration ACROSS ALL
+ * DATASETS. The corpus grew from two dashboards to the seven shipped
+ * single-call lanes (emails, youtube, bs, chat, entities, memory,
+ * extract) — each dataset rides ITS OWN lane's real state builders and
+ * question sets, so the harness never invents a state the dashboard
+ * would not classify. And every report now carries, per dataset AND
+ * overall: the agreement roll-up, plus the calibration table the
+ * 11-26 lane defines (agreement-as-correctness — a match is a hit, a
+ * diff is a miss, an n/a side is EXCLUDED AND COUNTED, never graded
+ * either way). Empty datasets stay visible with zeros, same law as
+ * empty bins.
+ *
  * Lane discipline holds: batch 5 → 10 → All, a failure on one item (or one
- * side of one item) is isolated to that item's report, and the full 90-item
- * corpus (40 emails + 50 YouTube) runs well under $0.10 of gateway credits.
+ * side of one item) is isolated to that item's report, and the full corpus
+ * run stays cheap on gateway credits.
  */
 
 /* ------------------------------------------------------------------ *
  * Datasets + state builders (identical to the live dashboards).
  * ------------------------------------------------------------------ */
 
-export type HarnessDatasetId = "emails" | "youtube";
+export type HarnessDatasetId =
+  | "emails"
+  | "youtube"
+  | "bs"
+  | "chat"
+  | "entities"
+  | "memory"
+  | "extract";
 
 export const HARNESS_DATASETS: { id: HarnessDatasetId; label: string }[] = [
   { id: "emails", label: "Email triage (40)" },
   { id: "youtube", label: "YouTube analyzer (50)" },
+  { id: "bs", label: "Internet-BS unified (90)" },
+  { id: "chat", label: "Chat stream (28)" },
+  { id: "entities", label: "Entity audit (25)" },
+  { id: "memory", label: "Memory candidates (14)" },
+  { id: "extract", label: "Value extraction (16)" },
 ];
+
+/** Every shipped dataset id, in registry order. */
+export const ALL_HARNESS_DATASETS: HarnessDatasetId[] = HARNESS_DATASETS.map((d) => d.id);
+
+/** The v1 default pair — kept honest: the home dashboard and the regression walk ride it. */
+export const DEFAULT_HARNESS_DATASETS: HarnessDatasetId[] = ["emails", "youtube"];
 
 export type HarnessItem = {
   id: string;
@@ -49,12 +93,28 @@ export function videoState(v: Video): string {
 }
 
 export function questionsForDataset(id: HarnessDatasetId): Record<string, Question> {
-  return id === "emails" ? EMAIL_QUESTIONS : YOUTUBE_QUESTIONS;
+  switch (id) {
+    case "emails":
+      return EMAIL_QUESTIONS;
+    case "youtube":
+      return YOUTUBE_QUESTIONS;
+    case "bs":
+      return bsQuestions();
+    case "chat":
+      return chatQuestions();
+    case "entities":
+      return entityQuestions();
+    case "memory":
+      return memoryQuestions();
+    case "extract":
+      return extractQuestions();
+  }
 }
 
-/** The bundled comparison corpus: every email + every video. */
+/** The bundled comparison corpus: every email + every video (the v1 default),
+ *  or any selection over the seven shipped single-call lanes. */
 export function buildHarnessItems(
-  datasets: HarnessDatasetId[] = ["emails", "youtube"],
+  datasets: HarnessDatasetId[] = DEFAULT_HARNESS_DATASETS,
 ): HarnessItem[] {
   const out: HarnessItem[] = [];
   if (datasets.includes("emails")) {
@@ -62,6 +122,35 @@ export function buildHarnessItems(
   }
   if (datasets.includes("youtube")) {
     for (const v of videos) out.push({ id: `yt-${v.id}`, dataset: "youtube", state: videoState(v) });
+  }
+  // v2 datasets: each rides its lane's REAL corpus builder + state, so the
+  // harness compares exactly what the dashboard classifies. Ids are prefixed
+  // per dataset — the bs lane reuses the email/video states, and the chat and
+  // memory corpora both open their ids with m; a prefix keeps every id unique.
+  if (datasets.includes("bs")) {
+    for (const b of buildBsCorpus()) out.push({ id: `bs-${b.id}`, dataset: "bs", state: b.state });
+  }
+  if (datasets.includes("chat")) {
+    for (const c of buildChatCorpus()) out.push({ id: `chat-${c.id}`, dataset: "chat", state: c.state });
+  }
+  if (datasets.includes("entities")) {
+    for (const p of buildEntityCorpus()) out.push({ id: `ent-${p.id}`, dataset: "entities", state: p.state });
+  }
+  if (datasets.includes("memory")) {
+    for (const m of memoryCandidates)
+      out.push({ id: `mem-${m.id}`, dataset: "memory", state: curateState(m.request, m.answer) });
+  }
+  if (datasets.includes("extract")) {
+    // one harness item per snippet, anchored on the lane's OWN deterministic
+    // in-code detector: the first detected candidate token rides the lane's
+    // extractState(context, token). A snippet with nothing to detect has no
+    // state to compare — skipped honestly (tests pin 16 of 17 snippets carry
+    // a candidate), never classified against an empty CANDIDATE.
+    for (const s of extractionCorpus) {
+      const dets = detectCandidates(s.text);
+      if (dets.length === 0) continue;
+      out.push({ id: `ext-${s.id}`, dataset: "extract", state: extractState(s.text, dets[0].token) });
+    }
   }
   return out;
 }
@@ -298,12 +387,184 @@ export function sideLatencyLabel(side: HarnessSide): string {
 }
 
 /* ------------------------------------------------------------------ *
+ * HARNESS v2 (C-1205): agreement + calibration ACROSS ALL DATASETS.
+ *
+ * computeDatasetAgreement answers "does the emulated stack agree with
+ * Jev, per corpus?" and calibrateHarness answers "and when they DISAGREE,
+ * was the confident side the right one?" — the 11-26 calibration law
+ * (agreement-as-correctness) run per dataset AND overall, inside every
+ * report. Empty datasets are shown with zeros, never skipped: the same
+ * law as the calibration lane's empty bins.
+ * ------------------------------------------------------------------ */
+
+export type DatasetAgreement = {
+  items: number;
+  compared: number;
+  matches: number;
+  diffs: number;
+  na: number;
+  /** matches / compared, or null when this dataset has nothing comparable. */
+  agreementRate: number | null;
+};
+
+export type HarnessCalEntry = {
+  /** the full ten-bin table (empty bins included) — the receipt, not a summary */
+  table: CalibrationTable;
+  /** table.points, restated for row-level readers */
+  points: number;
+  ece: number | null;
+  overallAccuracy: number | null;
+  verdict: string;
+  /** the derivation receipt: what the numbers looked at and what they refused to grade */
+  counts: HarnessDerivation["counts"];
+};
+
+export type HarnessCalibration = {
+  all: HarnessCalEntry;
+  byDataset: Record<HarnessDatasetId, HarnessCalEntry>;
+};
+
+export function computeDatasetAgreement(
+  reports: HarnessItemReport[],
+): Record<HarnessDatasetId, DatasetAgreement> {
+  const out = {} as Record<HarnessDatasetId, DatasetAgreement>;
+  for (const { id } of HARNESS_DATASETS) {
+    out[id] = { items: 0, compared: 0, matches: 0, diffs: 0, na: 0, agreementRate: null };
+  }
+  for (const r of reports) {
+    const d = out[r.dataset];
+    if (!d) continue; // a client-sent dataset outside the registry never crashes the roll-up
+    d.items += 1;
+    if (r.status === "match") {
+      d.matches += 1;
+      d.compared += 1;
+    } else if (r.status === "diff") {
+      d.diffs += 1;
+      d.compared += 1;
+    } else {
+      d.na += 1;
+    }
+  }
+  for (const d of Object.values(out)) {
+    d.agreementRate = d.compared > 0 ? d.matches / d.compared : null;
+  }
+  return out;
+}
+
+function calEntry(items: HarnessItemReport[]): HarnessCalEntry {
+  const der = calPointsFromItems(items);
+  const table = buildCalibrationTable(der.points);
+  return {
+    table,
+    points: table.points,
+    ece: table.ece,
+    overallAccuracy: table.overallAccuracy,
+    verdict: table.verdict,
+    counts: der.counts,
+  };
+}
+
+export function calibrateHarness(reports: HarnessItemReport[]): HarnessCalibration {
+  const byDataset = {} as Record<HarnessDatasetId, HarnessCalEntry>;
+  for (const { id } of HARNESS_DATASETS) {
+    byDataset[id] = calEntry(reports.filter((r) => r.dataset === id));
+  }
+  return { all: calEntry(reports), byDataset };
+}
+
+export type HarnessAnalysis = {
+  totals: HarnessTotals;
+  byDataset: Record<HarnessDatasetId, DatasetAgreement>;
+  calibration: HarnessCalibration;
+};
+
+/** The ONE analysis entry: runHarness uses it, and the page's localStorage
+ *  restore recomputes through it — a restored receipt always shows the
+ *  table its own items justify, never a stored fiction. */
+export function analyzeHarness(reports: HarnessItemReport[]): HarnessAnalysis {
+  return {
+    totals: computeHarnessTotals(reports),
+    byDataset: computeDatasetAgreement(reports),
+    calibration: calibrateHarness(reports),
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ * D8 export surface for the v2 roll-up — stable columns, run total on
+ * row 0, then one row per dataset in registry order (empty shown).
+ * ------------------------------------------------------------------ */
+
+export const HARNESS_DATASET_EXPORT_COLUMNS = [
+  "scope",
+  "items",
+  "compared",
+  "matches",
+  "diffs",
+  "na",
+  "agreementRate",
+  "gradedPoints",
+  "gradedAccuracy",
+  "ece",
+  "verdict",
+  "answersSeen",
+  "naExcluded",
+  "noConfidenceExcluded",
+  "erroredItems",
+] as const;
+
+const rate4 = (n: number | null): string | number => (n === null ? "" : Number(n.toFixed(4)));
+
+export function harnessDatasetExportRows(
+  byDataset: Record<HarnessDatasetId, DatasetAgreement>,
+  calibration: HarnessCalibration,
+): ExportRow[] {
+  const rowFor = (
+    scope: string,
+    ag: DatasetAgreement,
+    cal: HarnessCalEntry,
+  ): ExportRow => ({
+    scope,
+    items: ag.items,
+    compared: ag.compared,
+    matches: ag.matches,
+    diffs: ag.diffs,
+    na: ag.na,
+    agreementRate: rate4(ag.agreementRate),
+    gradedPoints: cal.points,
+    gradedAccuracy: rate4(cal.overallAccuracy),
+    ece: rate4(cal.ece),
+    verdict: cal.verdict,
+    answersSeen: cal.counts.answersSeen,
+    naExcluded: cal.counts.naExcluded,
+    noConfidenceExcluded: cal.counts.noConfidenceExcluded,
+    erroredItems: cal.counts.erroredItems,
+  });
+  const allAg: DatasetAgreement = { items: 0, compared: 0, matches: 0, diffs: 0, na: 0, agreementRate: null };
+  for (const id of ALL_HARNESS_DATASETS) {
+    const d = byDataset[id];
+    allAg.items += d.items;
+    allAg.compared += d.compared;
+    allAg.matches += d.matches;
+    allAg.diffs += d.diffs;
+    allAg.na += d.na;
+  }
+  allAg.agreementRate = allAg.compared > 0 ? allAg.matches / allAg.compared : null;
+  const rows: ExportRow[] = [rowFor("run (all datasets)", allAg, calibration.all)];
+  for (const { id, label } of HARNESS_DATASETS) rows.push(rowFor(label, byDataset[id], calibration.byDataset[id]));
+  return rows;
+}
+
+/* ------------------------------------------------------------------ *
  * The live runner: every item through BOTH backends.
  * ------------------------------------------------------------------ */
 
 export type HarnessReport = {
   items: HarnessItemReport[];
   totals: HarnessTotals;
+  /** v2 (C-1205): agreement per dataset — every registered dataset, zeros shown. */
+  byDataset: Record<HarnessDatasetId, DatasetAgreement>;
+  /** v2 (C-1205): the 11-26 calibration table per dataset AND for the whole run. */
+  calibration: HarnessCalibration;
   ladder: number[];
   generatedAt: string;
 };
@@ -394,9 +655,12 @@ export async function runHarness(
   await Promise.all(Array.from({ length: concurrency }, () => worker()));
 
   const done = reports.filter((r): r is HarnessItemReport => !!r);
+  const analysis = analyzeHarness(done);
   return {
     items: done,
-    totals: computeHarnessTotals(done),
+    totals: analysis.totals,
+    byDataset: analysis.byDataset,
+    calibration: analysis.calibration,
     ladder: [...BATCH_LADDER],
     generatedAt: new Date(now()).toISOString(),
   };

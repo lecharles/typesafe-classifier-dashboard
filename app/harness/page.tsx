@@ -3,11 +3,15 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   HARNESS_DATASETS,
+  ALL_HARNESS_DATASETS,
   agreementBadgeClass,
   agreementRateLabel,
+  analyzeHarness,
   buildHarnessItems,
-  computeHarnessTotals,
+  harnessDatasetExportRows,
   harnessStatusBadgeClass,
+  type DatasetAgreement,
+  type HarnessCalibration,
   type HarnessDatasetId,
   type HarnessItemReport,
   type HarnessReport,
@@ -30,25 +34,33 @@ export default function HarnessPage() {
   const [datasets, setDatasets] = useState<HarnessDatasetId[]>(["emails", "youtube"]);
   const [items, setItems] = useState<HarnessItemReport[]>([]);
   const [totals, setTotals] = useState<HarnessTotals | null>(null);
+  const [byDataset, setByDataset] = useState<Record<HarnessDatasetId, DatasetAgreement> | null>(null);
+  const [calibration, setCalibration] = useState<HarnessCalibration | null>(null);
   const [limit, setLimit] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [raw, setRaw] = useState("");
   const [savedAt, setSavedAt] = useState<string | null>(null);
 
-  // D8 pattern: restore the last harness run after a refresh.
+  // D8 pattern: restore the last harness run after a refresh. The v2
+  // roll-ups are RECOMPUTED from the stored items (analyzeHarness), never
+  // trusted from storage — a restored receipt shows the table its own
+  // items justify.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const stored = loadRun(window.localStorage, STORAGE_KEY);
     if (stored) {
       const restored = stored.results as HarnessItemReport[];
+      const analysis = analyzeHarness(restored);
       setItems(restored);
-      setTotals(computeHarnessTotals(restored));
+      setTotals(analysis.totals);
+      setByDataset(analysis.byDataset);
+      setCalibration(analysis.calibration);
       setSavedAt(stored.savedAt);
     }
   }, []);
 
-  const corpus = useMemo(() => buildHarnessItems(["emails", "youtube"]), []);
+  const corpus = useMemo(() => buildHarnessItems(ALL_HARNESS_DATASETS), []);
   const selectedCount = corpus.filter((i) => datasets.includes(i.dataset)).length;
 
   function toggleDataset(id: HarnessDatasetId) {
@@ -71,6 +83,8 @@ export default function HarnessPage() {
       if (!res.ok) throw new Error(data.error || "comparison harness failed");
       setItems(data.items);
       setTotals(data.totals);
+      setByDataset(data.byDataset);
+      setCalibration(data.calibration);
       setLimit(data.totals.items);
       if (typeof window !== "undefined") {
         setSavedAt(saveRun(window.localStorage, STORAGE_KEY, data.items));
@@ -92,6 +106,8 @@ export default function HarnessPage() {
   function clearRun() {
     setItems([]);
     setTotals(null);
+    setByDataset(null);
+    setCalibration(null);
     setRaw("");
     setSavedAt(null);
     if (typeof window !== "undefined") clearStoredRun(window.localStorage, STORAGE_KEY);
@@ -117,13 +133,27 @@ export default function HarnessPage() {
     ? Object.entries(totals.perQuestion).map(([qid, r]) => ({ qid, ...r }))
     : [];
 
+  const datasetRows =
+    byDataset && calibration
+      ? HARNESS_DATASETS.map((d) => ({
+          id: d.id,
+          label: d.label,
+          ag: byDataset[d.id],
+          cal: calibration.byDataset[d.id],
+        }))
+      : [];
+
+  const dsExportRows =
+    byDataset && calibration ? harnessDatasetExportRows(byDataset, calibration) : [];
+
   return (
     <div>
       <h1>Emulated vs Jev</h1>
       <p className="subtitle">
-        D14 · the comparison harness — every item runs through the real TypeSafe/Jev API
-        AND the emulated gateway; agreement is decided IN CODE · batch discipline
-        5 → 10 → All
+        Harness v2 · agreement + calibration across all datasets — every item runs
+        through the real TypeSafe/Jev API AND the emulated gateway; agreement is
+        decided IN CODE, and the 11-26 calibration law (agreement-as-correctness)
+        rides per dataset in the same receipt · batch discipline 5 → 10 → All
       </p>
 
       {error && <div className="error-banner">{error}</div>}
@@ -227,6 +257,100 @@ export default function HarnessPage() {
                 jev tokens {totals.jevUsage.input_tokens}↑ {totals.jevUsage.output_tokens}↓ · emulated{" "}
                 {totals.emulatedUsage.input_tokens}↑ {totals.emulatedUsage.output_tokens}↓
               </div>
+            </div>
+          )}
+
+          {totals && byDataset && calibration && (
+            <div className="card" style={{ marginTop: 16 }}>
+              <div className="row between" style={{ marginBottom: 8 }}>
+                <strong>Per-dataset agreement + calibration</strong>
+                <ExportButtons filename="harness-by-dataset" rows={dsExportRows} />
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>dataset</th>
+                    <th>items</th>
+                    <th>compared</th>
+                    <th>agreement</th>
+                    <th>graded pts</th>
+                    <th>ECE</th>
+                    <th>accuracy</th>
+                    <th>verdict</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>run (all datasets)</strong>
+                    </td>
+                    <td>{datasetRows.reduce((s, r) => s + r.ag.items, 0)}</td>
+                    <td>{datasetRows.reduce((s, r) => s + r.ag.compared, 0)}</td>
+                    <td>{agreementRateLabel(totals.agreementRate)}</td>
+                    <td>{calibration.all.points}</td>
+                    <td>{calibration.all.ece ?? "—"}</td>
+                    <td>{calibration.all.overallAccuracy ?? "—"}</td>
+                    <td className="muted" style={{ fontSize: 12 }}>{calibration.all.verdict}</td>
+                  </tr>
+                  {datasetRows.map(({ id, label, ag, cal }) => (
+                    <tr key={id}>
+                      <td className="mono">{label}</td>
+                      <td>{ag.items}</td>
+                      <td>{ag.compared}</td>
+                      <td>{agreementRateLabel(ag.agreementRate)}</td>
+                      <td>{cal.points}</td>
+                      <td>{cal.ece ?? "—"}</td>
+                      <td>{cal.overallAccuracy ?? "—"}</td>
+                      <td className="muted" style={{ fontSize: 12 }}>{cal.verdict}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="muted" style={{ fontSize: 12, marginTop: 8 }}>
+                agreement-as-correctness (the 11-26 law, labeled as such): match = hit, diff =
+                miss, a dead side is excluded and counted — never graded either way.
+              </p>
+              {datasetRows
+                .filter(({ ag, cal }) => ag.items > 0 && cal.table.bins.some((b) => b.n > 0))
+                .map(({ id, label, cal }) => (
+                  <details key={id} style={{ marginTop: 6 }}>
+                    <summary className="muted" style={{ fontSize: 13, cursor: "pointer" }}>
+                      {label} — confidence bins
+                    </summary>
+                    <table style={{ marginTop: 6 }}>
+                      <thead>
+                        <tr>
+                          <th>bin</th>
+                          <th>n</th>
+                          <th>mean conf</th>
+                          <th>accuracy</th>
+                          <th>gap</th>
+                          <th>label</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cal.table.bins.map((b) => (
+                          <tr key={b.bin}>
+                            <td className="mono">{b.range}</td>
+                            <td>{b.n}</td>
+                            <td>{b.meanConf ?? "—"}</td>
+                            <td>{b.accuracy ?? "—"}</td>
+                            <td>{b.gap ?? "—"}</td>
+                            <td>
+                              <span
+                                className={`badge ${
+                                  b.label === "honest" || b.label === "no sample" ? "neutral" : "warn"
+                                }`}
+                              >
+                                {b.label}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </details>
+                ))}
             </div>
           )}
 

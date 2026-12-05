@@ -135,8 +135,16 @@ describe("dataset state builders", () => {
     expect(videoState(v)).toBe("Title: T\nChannel: C\nDescription: D");
   });
 
-  it("exposes both bundled datasets", () => {
-    expect(HARNESS_DATASETS.map((d) => d.id)).toEqual(["emails", "youtube"]);
+  it("exposes the v2 dataset registry — all seven shipped corpora, emails + youtube first", () => {
+    expect(HARNESS_DATASETS.map((d) => d.id)).toEqual([
+      "emails",
+      "youtube",
+      "bs",
+      "chat",
+      "entities",
+      "memory",
+      "extract",
+    ]);
   });
 
   it("builds the full 90-item corpus with unique ids", () => {

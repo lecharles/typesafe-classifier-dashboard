@@ -53,7 +53,7 @@ const cards = [
     href: "/harness",
     num: "Level 9",
     title: "Emulated vs Jev harness",
-    body: "D14: the same state through the real Jev API and the emulated gateway, side by side — per-question agreement decided in code across the email + YouTube corpora.",
+    body: "Harness v2: the same state through the real Jev API and the emulated gateway, side by side — per-question agreement AND per-dataset calibration (agreement-as-correctness) decided in code across all seven shipped corpora: email, YouTube, BS, chat, entity, memory, and extraction.",
   },
   {
     href: "/memory",

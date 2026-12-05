@@ -13,21 +13,27 @@ export const maxDuration = 300;
  * comparison harness. Every item runs through BOTH backends and CODE reports
  * agreement. The client may send explicit items (dev/dogfood states) or ask
  * for the bundled corpus by dataset; non-ladder limits are refused.
+ *
+ * HARNESS v2 (C-1205): the dataset registry covers all seven shipped
+ * single-call corpora, and every report carries the per-dataset agreement
+ * roll-up + the per-dataset calibration table (see lib/harness).
  */
+const HARNESS_DATASET_IDS = ["emails", "youtube", "bs", "chat", "entities", "memory", "extract"] as const;
+
 const body = z
   .object({
     items: z
       .array(
         z.object({
           id: z.string().min(1),
-          dataset: z.enum(["emails", "youtube"]),
+          dataset: z.enum(HARNESS_DATASET_IDS),
           state: z.string().min(1).max(8_000),
         }),
       )
       .min(1)
-      .max(120)
+      .max(300)
       .optional(),
-    datasets: z.array(z.enum(["emails", "youtube"])).min(1).optional(),
+    datasets: z.array(z.enum(HARNESS_DATASET_IDS)).min(1).optional(),
     limit: z.number().int().min(1).nullable().optional(),
   })
   .refine(

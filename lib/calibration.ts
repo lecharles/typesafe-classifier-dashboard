@@ -28,7 +28,7 @@
  */
 
 import type { ExportRow } from "@/lib/export";
-import type { HarnessReport } from "@/lib/harness";
+import type { HarnessItemReport, HarnessReport } from "@/lib/harness";
 
 /* ------------------------------------------------------------------ *
  * Points: the atom of calibration — a confidence and whether it was right.
@@ -129,19 +129,23 @@ export type HarnessDerivation = {
 };
 
 /**
- * Walk the harness report CODE-SIDE: every Jev answer that carries a
+ * Walk harness item reports CODE-SIDE: every Jev answer that carries a
  * confidence AND a decidable agreement (match/diff) becomes a point.
  * n/a agreements and noul answers (no confidence) are EXCLUDED AND
  * COUNTED — the receipt shows what the numbers never saw.
+ *
+ * Harness v2 (C-1205): this is the atom — the harness runner passes one
+ * dataset's slice through it to calibrate agreement-vs-confidence PER
+ * DATASET, and calPointsFromHarness is the whole-report call.
  */
-export function calPointsFromHarness(report: HarnessReport): HarnessDerivation {
+export function calPointsFromItems(items: HarnessItemReport[]): HarnessDerivation {
   const points: CalPoint[] = [];
   let answersSeen = 0;
   let naExcluded = 0;
   let noConfidenceExcluded = 0;
   let erroredItems = 0;
 
-  for (const item of report.items) {
+  for (const item of items) {
     if (!item.jev.ok || !item.jev.answers) {
       erroredItems += 1;
       continue;
@@ -176,6 +180,11 @@ export function calPointsFromHarness(report: HarnessReport): HarnessDerivation {
       erroredItems,
     },
   };
+}
+
+/** The whole-report call — identical semantics to v1 (the 11-26 lane). */
+export function calPointsFromHarness(report: HarnessReport): HarnessDerivation {
+  return calPointsFromItems(report.items);
 }
 
 /* ------------------------------------------------------------------ *

@@ -47,7 +47,7 @@ import { runRouterBatch, TIERS } from "@/lib/router";
 import { runGuardrailsBatch, VERDICTS, worstVerdict } from "@/lib/guardrails";
 import { runCitationsBatch, CITATION_VERDICTS } from "@/lib/citations";
 import { runRerankBatch, DISPOSITIONS, COVERAGES } from "@/lib/rerank";
-import { runHarness, buildHarnessItems, emailState, videoState, decisionLabel, type HarnessReport } from "@/lib/harness";
+import { runHarness, buildHarnessItems, emailState, videoState, decisionLabel, questionsForDataset, type HarnessDatasetId, type HarnessReport } from "@/lib/harness";
 import { runMemoryBatch, MEMBERSHIP } from "@/lib/memory";
 import { runBsBatch, buildBsCorpus, rankBsLeaderboard, bsLeaderboardScore, BS_RANK, bsLeaderboardExportRows, type BsVerdict } from "@/lib/bs";
 import { runExtractBatch, EXTRACT_STATUS, daysInMonth, isValidDate } from "@/lib/extract";
@@ -718,10 +718,10 @@ const probes: Record<string, (ctx: WalkCtx) => Promise<RegressionCheck[]>> = {
   },
 };
 
-/* harness probe uses the dataset→question map; kept out of scope otherwise. */
-function questionsForId(dataset: "emails" | "youtube", qid: string): Question | undefined {
-  const qs = dataset === "emails" ? EMAIL_QUESTIONS : YOUTUBE_QUESTIONS;
-  return qs[qid];
+/* harness probe uses the dataset→question map; kept out of scope otherwise.
+   v2 (C-1205): the map lives in the lane — delegate, never twin it. */
+function questionsForId(dataset: HarnessDatasetId, qid: string): Question | undefined {
+  return questionsForDataset(dataset)[qid];
 }
 
 /* ------------------------------------------------------------------ *
