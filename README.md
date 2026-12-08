@@ -3,10 +3,11 @@
 **Structured text classification** — not free-text generation — told as a visual story,
 with every verdict decided **in code**. Paste any text (support emails, video titles, chat
 scrolls, marketplace records, anything you own) and the hub returns typed, machine-readable
-answers with confidence scores, then charts them — today across **17 surfaces**: three
-original dashboards plus fourteen use-case lanes (tool dispatcher, model router, guardrails,
+answers with confidence scores, then charts them — today across **18 surfaces**: three
+original dashboards plus fifteen use-case lanes (tool dispatcher, model router, guardrails,
 citation checker, RAG re-ranker, emulated-vs-Jev harness, memory curator, BS detector,
-date/value extractor, chat filter, entity dedup, corpus upload, calibration view, cost ledger).
+date/value extractor, chat filter, entity dedup, corpus upload, calibration view, cost
+ledger, hierarchical beam classifier).
 
 Local-first. Two interchangeable backends: the **real Jev (TypeSafe System One) API** and a
 **Vercel AI Gateway emulation** of the same primitives. Same schemas, same ladders — and a
@@ -49,7 +50,7 @@ These are tested contracts, not style preferences — the suite fails if any of 
 - **Committed daily = pushed to GitHub.** This repo runs a daily commit train
   ([docs/COMMIT-TRAIN-C.md](docs/COMMIT-TRAIN-C.md)); a local commit is worth zero.
 
-## The 17 surfaces
+## The 18 surfaces
 
 | Level | Route | Lane | Decided in code |
 |-------|-------|------|-----------------|
@@ -70,6 +71,7 @@ These are tested contracts, not style preferences — the suite fails if any of 
 | 15 | `/upload` | Bring-your-own-corpus (D-era + 11-25) | quote-aware parser, official-API-only live pulls, exact-host allowlist; screens through the UC#7 ladder |
 | 16 | `/calibration` | Calibration view (11-26) | ten fixed bins, weighted ECE, verdict thresholds — per dataset and overall via harness v2 |
 | 17 | `/cost` | Cost / token dashboard (11-27) | rate sheet as data, weighted Σcost÷Σtokens, budget verdicts, three receipt sources one ledger |
+| 18 | `/hierarchy` | Hierarchical classifier (12-07) | taxonomy tree, every node a Choice; greedy pick vs JOINT-probability beam, flips counted, near-ties held, no invented mass |
 
 Nav (`app/layout.tsx`), gallery cards (`app/page.tsx`), and this table are kept equal by
 tests (`lib/__tests__/docs-gallery.test.ts`).
@@ -89,7 +91,7 @@ which is how the calibration bins and the cost ledger earn their numbers.
 
 ## Architecture
 
-Every page talks only to server-side API routes (**29 route groups** under `app/api/`); each
+Every page talks only to server-side API routes (**31 route groups** under `app/api/`); each
 lane has a `lib/<lane>.ts` with pure functions + zod schemas; a shared
 `lib/gateway.ts`/`lib/jev.ts` pair fronts the two backends; finished reports persist to a
 SQLite store (`lib/sqlite.ts`, node:sqlite — zero new deps) that restores on page load behind
@@ -111,14 +113,14 @@ browser ──POST──▶ /api/<lane>[-batch]        (zod refuses junk at the 
 
 - `lib/export.ts` — the ONE CSV/JSON primitive every table rides (D8).
 - `lib/batch.ts` — concurrency pool with per-item error isolation.
-- `lib/regression.ts` — the gallery walk: all 17 surfaces driven through their real runners
+- `lib/regression.ts` — the gallery walk: all 18 surfaces driven through their real runners
   over the shipped corpora with a deterministic emulated classifier; the receipt guard
   recomputes from its own rows, so a liar never reloads.
 - `?dev=1` on any lane shows per-item raw payloads + retries (shared dev view).
 
 ## Gallery
 
-Fresh from the live hub (v0.2.0 train, 2026-12-06), one shot per surface — regenerate with
+Fresh from the live hub (v0.2.0 train, 2026-12-07), one shot per surface — regenerate with
 `npm run screenshots` against a running server:
 
 | | |
@@ -132,6 +134,7 @@ Fresh from the live hub (v0.2.0 train, 2026-12-06), one shot per surface — reg
 | ![Date/value extractor](screenshots/12-extract.png) | ![Chat filter](screenshots/13-chat.png) |
 | ![Entity dedup](screenshots/14-entities.png) | ![Upload](screenshots/15-upload.png) |
 | ![Calibration](screenshots/16-calibration.png) | ![Cost ledger](screenshots/17-cost.png) |
+| ![Hierarchical beam classifier](screenshots/18-hierarchy.png) | |
 
 ## Setup
 

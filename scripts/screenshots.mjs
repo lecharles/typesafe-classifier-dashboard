@@ -1,5 +1,5 @@
-// C-1206: drives the RUNNING hub with headless Chromium and captures a fresh
-// screenshot of EVERY lane into ./screenshots — home + all 17 gallery surfaces,
+// C-1206 (refreshed C-1207): drives the RUNNING hub with headless Chromium and captures a
+// fresh screenshot of EVERY lane into ./screenshots — home + all 18 gallery surfaces,
 // each shot earned the same way the user earns it: the page's own rung-5 batch
 // (or its real restore-from-SQLite banner) against the live backend. No mocked
 // data ever enters the gallery.
@@ -46,7 +46,7 @@ async function runBatch5(route, name) {
   await shot(name);
 }
 
-// 1. Home — the 17-card gallery, fully prerendered
+// 1. Home — the 18-card gallery, fully prerendered
 await goto("/");
 await shot("00-home", 800);
 
@@ -127,6 +127,9 @@ try {
     .waitFor({ timeout: 60000 });
 } catch { /* the restored snapshot is already the story */ }
 await shot("17-cost");
+
+// 19. Hierarchical classifier — the beam experiment on its first ladder rung
+await runBatch5("/hierarchy", "18-hierarchy");
 
 await browser.close();
 console.log(`done — gallery refreshed against ${BASE}`);

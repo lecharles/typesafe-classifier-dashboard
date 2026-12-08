@@ -26,6 +26,7 @@ const nav = [
   { href: "/upload", label: "Upload" },
   { href: "/calibration", label: "Calibration" },
   { href: "/cost", label: "Cost" },
+  { href: "/hierarchy", label: "Hierarchy" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

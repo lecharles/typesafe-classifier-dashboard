@@ -103,6 +103,12 @@ const cards = [
     title: "Cost / token dashboard",
     body: "Jev $/Mtok tracking, priced in CODE: the D14 harness books two receipts per run (Jev vs emulated, same states — a dead side is skipped and counted, never a $0 spend story), the SQLite store books finished batch runs off disk so a day's spend survives the restart, and manual receipts walk the never-trusts-a-payload intake. Effective $/Mtok is weighted (Σcost ÷ Σtokens), rates travel with every snapshot so history never re-prices itself, and a ledger that disagrees with its own receipts never reloads.",
   },
+  {
+    href: "/hierarchy",
+    num: "Level 18",
+    title: "Hierarchical classifier",
+    body: "C-1207 experiment: the flat email categories grown into a TREE where every node asks its own Jev Choice — and CODE walks it twice: greedy follows the model's stated pick step by step, beam keeps the top paths by JOINT probability (log p summed over the descent). An option with no probability is unpriced and the beam NEVER walks it (no invented mass); where the two walks disagree, the FLIP is counted, never smoothed over; a top-vs-runner-up gap under the ambiguity gate HELDS the label instead of committing one; a choice priced at zero stalls the greedy walk on the spot. Batch 5 → 10 → All over the email corpus with per-item error isolation, D8 export, and the finished experiment persisted to SQLite behind the never-trusts-a-payload guard.",
+  },
 ];
 
 export default function Home() {
@@ -119,7 +125,7 @@ export default function Home() {
           ul/li, not role="listitem" on the anchor: an explicit listitem
           role would STEAL the link role from the card — a list must wrap
           its links, never replace them. */}
-      <h2 id="gallery-heading" className="sr-only">Dashboard gallery — 17 levels</h2>
+      <h2 id="gallery-heading" className="sr-only">Dashboard gallery — 18 levels</h2>
       <ul className="home-cards" aria-labelledby="gallery-heading">
         {cards.map((c) => (
           <li key={c.href}>

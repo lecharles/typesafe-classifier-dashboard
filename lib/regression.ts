@@ -53,7 +53,18 @@ import { runBsBatch, buildBsCorpus, rankBsLeaderboard, bsLeaderboardScore, BS_RA
 import { runExtractBatch, EXTRACT_STATUS, daysInMonth, isValidDate } from "@/lib/extract";
 import { runChatBatch, buildChatCorpus, applyChatStrikes, CHAT_ACTIONS, CHAT_STRIKE_STATES } from "@/lib/chat";
 import { runEntityBatch, buildEntityCorpus, isEntityBatchReport, entityRunSummary, foldEntityClusters } from "@/lib/entities";
-import { parseCorpusIntake, runUploadBatch, isUploadBatchReport, uploadRunSummary, assertOfficialApiUrl, officialItemsFrom } from "@/lib/upload";
+import { runUploadBatch, isUploadBatchReport, uploadRunSummary, parseCorpusIntake, assertOfficialApiUrl, officialItemsFrom } from "@/lib/upload";
+import {
+  buildHierarchyCorpus,
+  runHierarchyBatch,
+  hierarchyExportRows,
+  isHierarchyBatchReport,
+  hierarchyRunSummary,
+  TAXONS,
+  isLeaf,
+  ROOT_ID,
+  type HierarchyVerdict,
+} from "@/lib/hierarchy";
 import {
   CAL_BIN_COUNT,
   buildCalibrationTable,
@@ -108,6 +119,7 @@ export const GALLERY_SURFACES: readonly GallerySurface[] = [
   { id: "upload", level: "Level 15", title: "Real-corpora upload", page: "/upload", api: "/api/upload + /api/upload-batch" },
   { id: "calibration", level: "Level 16", title: "Calibration view", page: "/calibration", api: "/api/calibration" },
   { id: "cost", level: "Level 17", title: "Cost / token dashboard", page: "/cost", api: "/api/cost" },
+  { id: "hierarchy", level: "Level 18", title: "Hierarchical classifier", page: "/hierarchy", api: "/api/hierarchy + /api/hierarchy-batch" },
 ];
 
 /** The fixed anchor the extraction walk uses — relative dates must pin, not drift. */
@@ -714,6 +726,57 @@ const probes: Record<string, (ctx: WalkCtx) => Promise<RegressionCheck[]>> = {
       C("manual-intake-balances", manualBalanced && manual.counts.kept === 1 && manual.counts.rejected === 2),
       C("manual-refusals-numbered", manualRefusalsNumbered),
       C("empty-ledger-never-divides", emptyLedger.total.costUsd === 0 && emptyLedger.total.usdPerMtok === null && emptyLedger.total.usdPerItem === null && emptyLedger.budget.status === "unset"),
+    ];
+  },
+
+  /* Level 18 — Hierarchical beam experiment: walks are real, mass is never invented. */
+  async hierarchy(ctx) {
+    const corpus = buildHierarchyCorpus();
+    const report = await runHierarchyBatch(corpus, { classifyFn: ctx.classifyFn, limit: null });
+    const t = report.totals;
+    const vset: HierarchyVerdict[] = ["deep", "ambiguous", "shallow"];
+    const declared = report.items.every((r) => !r.result || vset.includes(r.result.verdict));
+    // every reported path is a REAL chain in the shipped tree: each hop parent→declared child;
+    // the shallow stub is a single-node path (the beam never reached a leaf — by verdict, not by accident)
+    const isShallowStub = (path: string[], verdict: string) => verdict === "shallow" && path.length === 1;
+    let pathsReal = true;
+    for (const r of report.items) {
+      if (r.error) continue;
+      for (const path of [r.result!.greedy.path, r.result!.beamTop.path]) {
+        if (path[0] !== ROOT_ID) pathsReal = false;
+        for (let i = 1; i < path.length; i++) {
+          if (!TAXONS[path[i - 1]]?.childIds.includes(path[i])) pathsReal = false;
+        }
+        if (!isLeaf(path[path.length - 1]) && !isShallowStub(path, r.result!.verdict)) pathsReal = false;
+      }
+    }
+    // THE LAW: with the emulated walk (each payload prices ONLY its own choice),
+    // there is no mass anywhere else to rescue — beam == greedy, zero flips.
+    const sparseNoRescue =
+      t.flips === 0 &&
+      report.items.every(
+        (r) =>
+          !!r.result &&
+          r.result.greedy.path[r.result.greedy.path.length - 1] ===
+            r.result.beamTop.path[r.result.beamTop.path.length - 1],
+      );
+    const arithmetic = t.compared === t.flips + t.agrees;
+    const rateHonest =
+      t.flipRate === (t.compared > 0 ? t.flips / t.compared : null);
+    const selfGuard = isHierarchyBatchReport(report);
+    const summary = hierarchyRunSummary(report);
+    const exportRows = hierarchyExportRows(report);
+    return [
+      C("walked-plus-errors-balance", t.deep + t.ambiguous + t.shallow + t.errors === t.items && t.items === corpus.length),
+      C("backend-live", t.errors === 0, `${t.errors}/${t.items} emails errored`),
+      C("verdicts-declared", declared),
+      C("paths-are-real-tree-chains", pathsReal),
+      C("sparse-payload-beam-equals-greedy", sparseNoRescue),
+      C("flip-arithmetic-balances", arithmetic),
+      C("flip-rate-null-when-nothing-comparable", rateHonest),
+      C("report-passes-its-own-store-guard", selfGuard),
+      C("summary-recomputes", summary.compared === t.items && summary.errors === t.errors),
+      C("export-rows-match-items", exportRows.length === report.items.length),
     ];
   },
 };
