@@ -27,6 +27,7 @@ const nav = [
   { href: "/calibration", label: "Calibration" },
   { href: "/cost", label: "Cost" },
   { href: "/hierarchy", label: "Hierarchy" },
+  { href: "/skills", label: "Skills" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

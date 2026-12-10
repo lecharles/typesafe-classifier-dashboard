@@ -109,6 +109,12 @@ const cards = [
     title: "Hierarchical classifier",
     body: "C-1207 experiment: the flat email categories grown into a TREE where every node asks its own Jev Choice — and CODE walks it twice: greedy follows the model's stated pick step by step, beam keeps the top paths by JOINT probability (log p summed over the descent). An option with no probability is unpriced and the beam NEVER walks it (no invented mass); where the two walks disagree, the FLIP is counted, never smoothed over; a top-vs-runner-up gap under the ambiguity gate HELDS the label instead of committing one; a choice priced at zero stalls the greedy walk on the spot. Batch 5 → 10 → All over the email corpus with per-item error isolation, D8 export, and the finished experiment persisted to SQLite behind the never-trusts-a-payload guard.",
   },
+  {
+    href: "/skills",
+    num: "Level 19",
+    title: "Skill suggester (agent catalogs)",
+    body: "UC#11: an agent shop's question one level above the dispatcher — WHICH skills should the toolkit contain for THIS job? Installing is arming, so the model never installs: per (job, skill) pair the hub asks fit (Score, noise→bullseye) + risk & solo (Noul), and CODE decides adopt / bench / skip by the ladder — a risky skill never earns adopt on a score's word (the floor caps it to the human lane; it routes, never separates), uncertain never arms a toolkit (doubt moves only adopt→bench — it can neither install nor exclude), and the solo Noul rides the per-job fold instead of the pair: coverage comes out solo, stack, thin, or GAP — the catalog cannot staff this job, which skill to build next. 36-pair corpus, batch 5 → 10 → All, the store guard REPLAYS the ladder on every row and RECOMPUTES the whole fold — a liar cannot reload.",
+  },
 ];
 
 export default function Home() {
@@ -125,7 +131,7 @@ export default function Home() {
           ul/li, not role="listitem" on the anchor: an explicit listitem
           role would STEAL the link role from the card — a list must wrap
           its links, never replace them. */}
-      <h2 id="gallery-heading" className="sr-only">Dashboard gallery — 18 levels</h2>
+      <h2 id="gallery-heading" className="sr-only">Dashboard gallery — 19 levels</h2>
       <ul className="home-cards" aria-labelledby="gallery-heading">
         {cards.map((c) => (
           <li key={c.href}>

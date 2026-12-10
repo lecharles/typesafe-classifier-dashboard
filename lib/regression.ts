@@ -4,7 +4,7 @@
  * Every lane on this dashboard answers the same question in a different
  * shape, and every daily slice has hardened ONE of them. This row walks
  * ALL of them: a single regression receipt proves that every gallery
- * item — all 17 home cards — still survives its live code path end to
+ * item — all 19 home cards — still survives its live code path end to
  * end with the invariants the shipped UI depends on:
  *
  *   corpus → real batch runner (the exact function the /api route calls)
@@ -66,6 +66,18 @@ import {
   type HierarchyVerdict,
 } from "@/lib/hierarchy";
 import {
+  buildSkillsCorpus,
+  runSkillsBatch,
+  isSkillsBatchReport,
+  skillsRunSummary,
+  skillsExportRows,
+  skillsJobExportRows,
+  SKILL_VERDICTS,
+  JOB_COVERAGES,
+  type SkillVerdict,
+  type JobCoverage,
+} from "@/lib/skills";
+import {
   CAL_BIN_COUNT,
   buildCalibrationTable,
   calPointsFromHarness,
@@ -120,6 +132,7 @@ export const GALLERY_SURFACES: readonly GallerySurface[] = [
   { id: "calibration", level: "Level 16", title: "Calibration view", page: "/calibration", api: "/api/calibration" },
   { id: "cost", level: "Level 17", title: "Cost / token dashboard", page: "/cost", api: "/api/cost" },
   { id: "hierarchy", level: "Level 18", title: "Hierarchical classifier", page: "/hierarchy", api: "/api/hierarchy + /api/hierarchy-batch" },
+  { id: "skills", level: "Level 19", title: "Skill suggester (agent catalogs)", page: "/skills", api: "/api/skills + /api/skills-batch" },
 ];
 
 /** The fixed anchor the extraction walk uses — relative dates must pin, not drift. */
@@ -779,6 +792,67 @@ const probes: Record<string, (ctx: WalkCtx) => Promise<RegressionCheck[]>> = {
       C("export-rows-match-items", exportRows.length === report.items.length),
     ];
   },
+
+  /* Level 19 — Skill suggester: the ladder replays; a liar fold cannot reload. */
+  async skills(ctx) {
+    const corpus = buildSkillsCorpus();
+    const report = await runSkillsBatch(corpus, { classifyFn: ctx.classifyFn, limit: null });
+    const t = report.totals;
+    const g = report.gates;
+    const compared = t.adopt + t.bench + t.skip;
+    // every row rides a DECLARED verdict, and no row carries both a
+    // result and an error — the shapes the store guard also checks
+    const declared = report.items.every(
+      (r) => (r.result ? SKILL_VERDICTS.includes(r.result.verdict as SkillVerdict) && !r.error : !!r.error),
+    );
+    // THE LAW, checked on the walk's own rows: an adopt must be EARNED —
+    // fit past the adopt gate, risk under the floor, confidence trusted.
+    const adoptsEarned = report.items.every((r) => {
+      if (!r.result || r.result.verdict !== "adopt") return true;
+      return r.result.fit >= g.adoptAt && r.result.risk < g.riskFloor && r.result.confidence >= g.lowConfBump;
+    });
+    // the fold covers every job that showed up, with a DECLARED coverage
+    const foldOk =
+      report.jobs.length === t.jobs &&
+      report.jobs.every((j) => (JOB_COVERAGES as readonly string[]).includes(j.coverage as JobCoverage)) &&
+      report.jobs.every((j) => j.coverage === "solo" ? (j.soloSkill !== null && j.adopted.includes(j.soloSkill)) : true) &&
+      // a gap means NOTHING was adopted and nothing benched — it is an
+      // exclusion claim, so it may only be made from observed evidence
+      report.jobs.every((j) => j.coverage !== "gap" || (j.adopted.length === 0 && j.benched.length === 0 && j.skipped > 0));
+    const selfGuard = isSkillsBatchReport(report);
+    // three LIARS, each refused: a padded tally, a verdict the ladder
+    // would not call, and a fold the rows do not justify
+    const padded = JSON.parse(JSON.stringify(report));
+    padded.totals.adopt += 1;
+    const lieVerdict = JSON.parse(JSON.stringify(report));
+    {
+      const row = lieVerdict.items.find((r: { result?: unknown }) => !!r.result);
+      if (row) row.result.verdict = row.result.verdict === "adopt" ? "bench" : "adopt";
+    }
+    const lieFold = JSON.parse(JSON.stringify(report));
+    {
+      const j = lieFold.jobs.find((x: { coverage: string }) => x.coverage === "gap" || x.coverage === "thin");
+      if (j) j.coverage = "solo";
+      else lieFold.jobs[0].coverage = lieFold.jobs[0].coverage === "gap" ? "solo" : "gap";
+    }
+    const summary = skillsRunSummary(report);
+    const pairRows = skillsExportRows(report);
+    const jobRows = skillsJobExportRows(report);
+    return [
+      C("verdicts-plus-errors-balance", compared + t.errors === t.compared + t.errors && compared + t.errors === report.items.length && report.items.length === corpus.length,
+        `adopt ${t.adopt} + bench ${t.bench} + skip ${t.skip} + errors ${t.errors} vs ${report.items.length}`),
+      C("backend-live", t.errors === 0, `${t.errors}/${report.items.length} pairs errored`),
+      C("verdicts-declared", declared),
+      C("adopts-earned-under-the-ladder", adoptsEarned),
+      C("fold-covers-jobs-and-laws-hold", foldOk),
+      C("report-passes-its-own-store-guard", selfGuard),
+      C("padded-tally-refused", !isSkillsBatchReport(padded)),
+      C("verdict-the-ladder-would-not-call-refused", !isSkillsBatchReport(lieVerdict)),
+      C("fold-the-rows-do-not-justify-refused", !isSkillsBatchReport(lieFold)),
+      C("summary-recomputes", summary.compared === report.items.length && summary.errors === t.errors),
+      C("exports-ride-the-report", pairRows.length === report.items.length && jobRows.length === report.jobs.length),
+    ];
+  },
 };
 
 /* harness probe uses the dataset→question map; kept out of scope otherwise.
@@ -826,7 +900,7 @@ export function buildRegressionReceipt(walk: SurfaceWalk[], generatedAt: string)
 /**
  * Walk every gallery item. Each probe is error-ISOLATED: a lane that
  * explodes still produces its row (and its failure), the walk keeps
- * going, and the receipt still covers all 17 surfaces.
+ * going, and the receipt still covers all 19 surfaces.
  */
 export async function runGalleryRegression(opts: GalleryWalkOptions = {}): Promise<RegressionReceipt> {
   const ctx: WalkCtx = {
