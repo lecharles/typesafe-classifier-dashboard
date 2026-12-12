@@ -115,6 +115,12 @@ const cards = [
     title: "Skill suggester (agent catalogs)",
     body: "UC#11: an agent shop's question one level above the dispatcher — WHICH skills should the toolkit contain for THIS job? Installing is arming, so the model never installs: per (job, skill) pair the hub asks fit (Score, noise→bullseye) + risk & solo (Noul), and CODE decides adopt / bench / skip by the ladder — a risky skill never earns adopt on a score's word (the floor caps it to the human lane; it routes, never separates), uncertain never arms a toolkit (doubt moves only adopt→bench — it can neither install nor exclude), and the solo Noul rides the per-job fold instead of the pair: coverage comes out solo, stack, thin, or GAP — the catalog cannot staff this job, which skill to build next. 36-pair corpus, batch 5 → 10 → All, the store guard REPLAYS the ladder on every row and RECOMPUTES the whole fold — a liar cannot reload.",
   },
+  {
+    href: "/iprompter",
+    num: "Level 20",
+    title: "Intelliprompter (live tick-off)",
+    body: "C-1209 prototype: a live feed meets a checklist — per (session, question) pair the hub asks answered (Score, silent→verbatim) + contradicted (Noul), and CODE decides tick / probe / park by the ladder. A contradicted record never closes a box on a score's word (the floor caps the tick to probe — routes, never separates); uncertain never ticks a line (doubt moves tick→probe and NOTHING else — a park is an exclusion and exclusions need evidence); and the fold answers the product question: what do I ask NEXT? The ladder walks the FEED itself — rung 5 ticks against turns 1–5, All against the whole transcript — so a question can be silent at rung 5 and TICKED at rung 10; the tick-off ledger folds each rung exactly once and remembers WHEN each box closed and how many times a contradiction reopened it. 12 pairs over 4 synthetic sessions, the store guard REPLAYS the ladder and RECOMPUTES every board — a liar cannot reload.",
+  },
 ];
 
 export default function Home() {
@@ -131,7 +137,7 @@ export default function Home() {
           ul/li, not role="listitem" on the anchor: an explicit listitem
           role would STEAL the link role from the card — a list must wrap
           its links, never replace them. */}
-      <h2 id="gallery-heading" className="sr-only">Dashboard gallery — 19 levels</h2>
+      <h2 id="gallery-heading" className="sr-only">Dashboard gallery — 20 levels</h2>
       <ul className="home-cards" aria-labelledby="gallery-heading">
         {cards.map((c) => (
           <li key={c.href}>

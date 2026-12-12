@@ -28,6 +28,7 @@ const nav = [
   { href: "/cost", label: "Cost" },
   { href: "/hierarchy", label: "Hierarchy" },
   { href: "/skills", label: "Skills" },
+  { href: "/iprompter", label: "Intelliprompter" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

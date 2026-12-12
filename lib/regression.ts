@@ -4,7 +4,7 @@
  * Every lane on this dashboard answers the same question in a different
  * shape, and every daily slice has hardened ONE of them. This row walks
  * ALL of them: a single regression receipt proves that every gallery
- * item — all 19 home cards — still survives its live code path end to
+ * item — all 20 home cards — still survives its live code path end to
  * end with the invariants the shipped UI depends on:
  *
  *   corpus → real batch runner (the exact function the /api route calls)
@@ -78,6 +78,18 @@ import {
   type JobCoverage,
 } from "@/lib/skills";
 import {
+  buildIpCorpus,
+  runIprompterBatch,
+  isIpBatchReport,
+  ipRunSummary,
+  foldIpLedger,
+  ipExportRows,
+  ipBoardExportRows,
+  IP_VERDICTS,
+  IP_SESSIONS,
+  type IpVerdict,
+} from "@/lib/iprompter";
+import {
   CAL_BIN_COUNT,
   buildCalibrationTable,
   calPointsFromHarness,
@@ -133,6 +145,7 @@ export const GALLERY_SURFACES: readonly GallerySurface[] = [
   { id: "cost", level: "Level 17", title: "Cost / token dashboard", page: "/cost", api: "/api/cost" },
   { id: "hierarchy", level: "Level 18", title: "Hierarchical classifier", page: "/hierarchy", api: "/api/hierarchy + /api/hierarchy-batch" },
   { id: "skills", level: "Level 19", title: "Skill suggester (agent catalogs)", page: "/skills", api: "/api/skills + /api/skills-batch" },
+  { id: "iprompter", level: "Level 20", title: "Intelliprompter (live tick-off)", page: "/iprompter", api: "/api/iprompter + /api/iprompter-batch" },
 ];
 
 /** The fixed anchor the extraction walk uses — relative dates must pin, not drift. */
@@ -851,6 +864,81 @@ const probes: Record<string, (ctx: WalkCtx) => Promise<RegressionCheck[]>> = {
       C("fold-the-rows-do-not-justify-refused", !isSkillsBatchReport(lieFold)),
       C("summary-recomputes", summary.compared === report.items.length && summary.errors === t.errors),
       C("exports-ride-the-report", pairRows.length === report.items.length && jobRows.length === report.jobs.length),
+    ];
+  },
+
+  /* Level 20 — Intelliprompter: the tick ladder replays; a liar board cannot reload. */
+  async iprompter(ctx) {
+    const corpus = buildIpCorpus();
+    const report = await runIprompterBatch(corpus, { classifyFn: ctx.classifyFn, limit: null });
+    const t = report.totals;
+    const g = report.gates;
+    const compared = t.tick + t.probe + t.park;
+    // every row rides a DECLARED verdict, and no row carries both a
+    // result and an error — the shapes the store guard also checks
+    const declared = report.items.every(
+      (r) => (r.result ? IP_VERDICTS.includes(r.result.verdict as IpVerdict) && !r.error : !!r.error),
+    );
+    // THE LAW, checked on the walk's own rows: a tick must be EARNED —
+    // answered past the tick gate, no contradiction floor, confidence trusted.
+    const ticksEarned = report.items.every((r) => {
+      if (!r.result || r.result.verdict !== "tick") return true;
+      return r.result.score >= g.tickAt && r.result.contradicted < g.contradictFloor && r.result.confidence >= g.lowConfBump;
+    });
+    // every board covers the sessions that showed up, and a CLOSED
+    // board means every checklist line was SEEN and TICKED — never a
+    // hope, never a partial rung claiming the meeting is over
+    const boardsOk =
+      report.boards.length === t.sessions &&
+      report.boards.every((b) => {
+        const session = IP_SESSIONS.find((s) => s.id === b.sessionId);
+        if (!session) return false;
+        const seen = b.ticked.length + b.probe.length + b.park.length + b.errored.length;
+        if (b.closed && (seen !== session.questions.length || b.ticked.length !== session.questions.length)) return false;
+        if (b.askNext.some((q) => !b.probe.includes(q))) return false;
+        // boards fold in CHECKLIST order — a human must be able to predict them
+        const idx = (id: string) => session.questions.findIndex((q) => q.id === id);
+        return (
+          b.ticked.every((id, i) => i === 0 || idx(id) > idx(b.ticked[i - 1])) &&
+          b.probe.every((id, i) => i === 0 || idx(id) > idx(b.probe[i - 1]))
+        );
+      });
+    // two rungs of the SAME walk, folded: the ledger counts reopens, never smooths them
+    const rung5 = await runIprompterBatch(corpus, { classifyFn: ctx.classifyFn, limit: 5 });
+    const ledger = foldIpLedger(foldIpLedger({}, rung5), report);
+    const foldedOnce = Object.values(ledger).every((e) => e.folds <= 2);
+    const selfGuard = isIpBatchReport(report);
+    // three LIARS, each refused: a padded tally, a verdict the ladder
+    // would not call, and a board the rows do not justify
+    const padded = JSON.parse(JSON.stringify(report));
+    padded.totals.tick += 1;
+    const lieVerdict = JSON.parse(JSON.stringify(report));
+    {
+      const row = lieVerdict.items.find((r: { result?: unknown }) => !!r.result);
+      if (row) row.result.verdict = row.result.verdict === "tick" ? "probe" : "tick";
+    }
+    const lieBoard = JSON.parse(JSON.stringify(report));
+    {
+      const b = lieBoard.boards.find((x: { closed: boolean }) => !x.closed) ?? lieBoard.boards[0];
+      b.closed = !b.closed;
+    }
+    const summary = ipRunSummary(report);
+    const pairRows = ipExportRows(report);
+    const boardRows = ipBoardExportRows(report);
+    return [
+      C("verdicts-plus-errors-balance", compared + t.errors === report.items.length && report.items.length === corpus.length,
+        `tick ${t.tick} + probe ${t.probe} + park ${t.park} + errors ${t.errors} vs ${report.items.length}`),
+      C("backend-live", t.errors === 0, `${t.errors}/${report.items.length} pairs errored`),
+      C("verdicts-declared", declared),
+      C("ticks-earned-under-the-ladder", ticksEarned),
+      C("boards-checklist-ordered-and-honest", boardsOk),
+      C("ledger-folds-each-rung-once", foldedOnce && Object.keys(ledger).length === new Set([...rung5.items.map((i) => i.key), ...report.items.map((i) => i.key)]).size),
+      C("report-passes-its-own-store-guard", selfGuard),
+      C("padded-tally-refused", !isIpBatchReport(padded)),
+      C("verdict-the-ladder-would-not-call-refused", !isIpBatchReport(lieVerdict)),
+      C("board-the-rows-do-not-justify-refused", !isIpBatchReport(lieBoard)),
+      C("summary-recomputes", summary.compared === report.items.length && summary.errors === t.errors),
+      C("exports-ride-the-report", pairRows.length === report.items.length && boardRows.length === report.boards.length),
     ];
   },
 };

@@ -3,11 +3,11 @@
 **Structured text classification** — not free-text generation — told as a visual story,
 with every verdict decided **in code**. Paste any text (support emails, video titles, chat
 scrolls, marketplace records, anything you own) and the hub returns typed, machine-readable
-answers with confidence scores, then charts them — today across **19 surfaces**: three
-original dashboards plus sixteen use-case lanes (tool dispatcher, model router, guardrails,
+answers with confidence scores, then charts them — today across **20 surfaces**: three
+original dashboards plus seventeen use-case lanes (tool dispatcher, model router, guardrails,
 citation checker, RAG re-ranker, emulated-vs-Jev harness, memory curator, BS detector,
 date/value extractor, chat filter, entity dedup, corpus upload, calibration view, cost
-ledger, hierarchical beam classifier, skill suggester).
+ledger, hierarchical beam classifier, skill suggester, intelliprompter tick-off).
 
 Local-first. Two interchangeable backends: the **real Jev (TypeSafe System One) API** and a
 **Vercel AI Gateway emulation** of the same primitives. Same schemas, same ladders — and a
@@ -50,7 +50,7 @@ These are tested contracts, not style preferences — the suite fails if any of 
 - **Committed daily = pushed to GitHub.** This repo runs a daily commit train
   ([docs/COMMIT-TRAIN-C.md](docs/COMMIT-TRAIN-C.md)); a local commit is worth zero.
 
-## The 19 surfaces
+## The 20 surfaces
 
 | Level | Route | Lane | Decided in code |
 |-------|-------|------|-----------------|
@@ -73,6 +73,7 @@ These are tested contracts, not style preferences — the suite fails if any of 
 | 17 | `/cost` | Cost / token dashboard (11-27) | rate sheet as data, weighted Σcost÷Σtokens, budget verdicts, three receipt sources one ledger |
 | 18 | `/hierarchy` | Hierarchical classifier (12-07) | taxonomy tree, every node a Choice; greedy pick vs JOINT-probability beam, flips counted, near-ties held, no invented mass |
 | 19 | `/skills` | Skill suggester — agent catalogs (UC#11) | fit ladder → risk floor (routes, never separates) → doubt hatch (adopt→bench only) ⇒ adopt / bench / skip, plus a per-job coverage fold: solo / stack / thin / GAP |
+| 20 | `/iprompter` | Intelliprompter — live tick-off (12-09) | answered ladder → contradiction floor (caps the tick to ask-again, routes never separates) → doubt hatch (tick→probe only) ⇒ tick / probe / park, boards folded in checklist order, and a cross-rung ledger that remembers WHEN each box closed and how often a contradiction reopened it |
 
 Nav (`app/layout.tsx`), gallery cards (`app/page.tsx`), and this table are kept equal by
 tests (`lib/__tests__/docs-gallery.test.ts`).
@@ -92,7 +93,7 @@ which is how the calibration bins and the cost ledger earn their numbers.
 
 ## Architecture
 
-Every page talks only to server-side API routes (**33 route groups** under `app/api/`); each
+Every page talks only to server-side API routes (**35 route groups** under `app/api/`); each
 lane has a `lib/<lane>.ts` with pure functions + zod schemas; a shared
 `lib/gateway.ts`/`lib/jev.ts` pair fronts the two backends; finished reports persist to a
 SQLite store (`lib/sqlite.ts`, node:sqlite — zero new deps) that restores on page load behind
@@ -114,14 +115,14 @@ browser ──POST──▶ /api/<lane>[-batch]        (zod refuses junk at the 
 
 - `lib/export.ts` — the ONE CSV/JSON primitive every table rides (D8).
 - `lib/batch.ts` — concurrency pool with per-item error isolation.
-- `lib/regression.ts` — the gallery walk: all 19 surfaces driven through their real runners
+- `lib/regression.ts` — the gallery walk: all 20 surfaces driven through their real runners
   over the shipped corpora with a deterministic emulated classifier; the receipt guard
   recomputes from its own rows, so a liar never reloads.
 - `?dev=1` on any lane shows per-item raw payloads + retries (shared dev view).
 
 ## Gallery
 
-Fresh from the live hub (v0.2.0 train, 2026-12-09), one shot per surface — regenerate with
+Fresh from the live hub (v0.2.0 train, 2026-12-11), one shot per surface — regenerate with
 `npm run screenshots` against a running server:
 
 | | |
@@ -136,6 +137,7 @@ Fresh from the live hub (v0.2.0 train, 2026-12-09), one shot per surface — reg
 | ![Entity dedup](screenshots/14-entities.png) | ![Upload](screenshots/15-upload.png) |
 | ![Calibration](screenshots/16-calibration.png) | ![Cost ledger](screenshots/17-cost.png) |
 | ![Hierarchical beam classifier](screenshots/18-hierarchy.png) | ![Skill suggester](screenshots/19-skills.png) |
+| ![Intelliprompter tick-off](screenshots/20-iprompter.png) | |
 
 ## Setup
 

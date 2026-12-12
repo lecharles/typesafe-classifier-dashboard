@@ -85,10 +85,10 @@ describe("emulated classify (the walk's backend)", () => {
  * ------------------------------------------------------------------ */
 
 describe("gallery manifest", () => {
-  it("covers all 19 home cards in level order", () => {
-    expect(GALLERY_SURFACES.length).toBe(19);
+  it("covers all 20 home cards in level order", () => {
+    expect(GALLERY_SURFACES.length).toBe(20);
     GALLERY_SURFACES.forEach((s, i) => expect(s.level).toBe(`Level ${i + 1}`));
-    expect(new Set(GALLERY_SURFACES.map((s) => s.id)).size).toBe(19);
+    expect(new Set(GALLERY_SURFACES.map((s) => s.id)).size).toBe(20);
     expect(GALLERY_SURFACES.every((s) => s.page.startsWith("/") && s.api.startsWith("/api/"))).toBe(true);
   });
 
@@ -115,7 +115,7 @@ describe("the gallery walk", () => {
       expect(failed.map((f) => `${f.name}: ${f.detail}`), `${s.id} failed checks`).toEqual([]);
       expect(s.checks.length).toBeGreaterThan(0);
     }
-    expect(receipt.totals.surfaces).toBe(19);
+    expect(receipt.totals.surfaces).toBe(20);
     expect(receipt.totals.failed).toBe(0);
     expect(receipt.verdict).toBe("all green");
     expect(receipt.failures).toEqual([]);
@@ -150,7 +150,7 @@ describe("the gallery walk", () => {
       throw new Error("backend down");
     }) as unknown as typeof runGalleryRegression extends never ? never : Parameters<typeof runGalleryRegression>[0] extends { classifyFn?: infer F } ? F : never;
     const receipt = await runGalleryRegression({ classifyFn: boom, generatedAt: FIXED });
-    expect(receipt.walk.length).toBe(19);
+    expect(receipt.walk.length).toBe(20);
     const failedSurfaces = receipt.walk.filter((s) => s.checks.some((c) => !c.ok)).map((s) => s.id);
     // every classifier-walking lane shows failures…
     for (const id of ["playground", "emails", "youtube", "dispatch", "router", "guardrails", "citations", "rerank", "harness", "memory", "bs", "extract", "chat", "entities", "upload", "hierarchy", "skills"]) {
@@ -337,7 +337,7 @@ describe("regression D8 export", () => {
     const FIXED = "2026-11-28T12:00:00.000Z";
     const receipt = await runGalleryRegression({ generatedAt: FIXED });
     const rows = regressionExportRows(receipt);
-    expect(rows.length).toBe(19);
+    expect(rows.length).toBe(20);
     expect(rows[0].verdict).toBe("all green");
     expect(rows[0].suiteChecks).toBe(receipt.totals.checks);
     for (const r of rows.slice(1)) expect(r.verdict).toBe("");

@@ -1,5 +1,5 @@
-// C-1206 (refreshed C-1207, C-1208): drives the RUNNING hub with headless Chromium
-// and captures a fresh screenshot of EVERY lane into ./screenshots — home + all 19
+// C-1206 (refreshed C-1207, C-1208, C-1209): drives the RUNNING hub with headless
+// Chromium and captures a fresh screenshot of EVERY lane into ./screenshots — home + all 20
 // gallery surfaces,
 // each shot earned the same way the user earns it: the page's own rung-5 batch
 // (or its real restore-from-SQLite banner) against the live backend. No mocked
@@ -47,7 +47,7 @@ async function runBatch5(route, name) {
   await shot(name);
 }
 
-// 1. Home — the 19-card gallery, fully prerendered
+// 1. Home — the 20-card gallery, fully prerendered
 await goto("/");
 await shot("00-home", 800);
 
@@ -134,6 +134,9 @@ await runBatch5("/hierarchy", "18-hierarchy");
 
 // 20. Skill suggester — the catalog walk on its first ladder rung
 await runBatch5("/skills", "19-skills");
+
+// 21. Intelliprompter — the tick-off walk on its first ladder rung
+await runBatch5("/iprompter", "20-iprompter");
 
 await browser.close();
 console.log(`done — gallery refreshed against ${BASE}`);
