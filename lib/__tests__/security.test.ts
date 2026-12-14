@@ -252,6 +252,22 @@ describe("the tree keeps its promises", () => {
     expect(scanned).toBeGreaterThan(50);
   });
 
+  it("the bite-check: every live-key shape still catches a synthetic key", () => {
+    // The split-literal fix must not have de-armed the scanner — each shape
+    // in TOKEN is fed a deliberately synthetic key ASSEMBLED at runtime
+    // (never a literal here, or this file would fail its own scan) and MUST
+    // be caught. A future edit that neuters an alternative fails HERE first.
+    expect(TOKEN.test("vck" + "_" + "ABCdef123456")).toBe(true);
+    expect(TOKEN.test("sk-ant" + "-" + "a".repeat(30))).toBe(true);
+    expect(TOKEN.test("ghp" + "_" + "b".repeat(30))).toBe(true);
+    expect(TOKEN.test("github_pat" + "_" + "c".repeat(30))).toBe(true);
+    expect(TOKEN.test("xoxb" + "-" + "d".repeat(30))).toBe(true);
+    expect(TOKEN.test("AIza" + "e".repeat(30))).toBe(true);
+    // negatives: short tails and split shapes must NOT trip (no false alarms)
+    expect(TOKEN.test("vck" + "_" + "short")).toBe(false);
+    expect(TOKEN.test("vck" + "_ + _lateX")).toBe(false);
+  });
+
   it("no env file with a value is tracked (.env* except .env.example)", () => {
     const tracked = execFileSync("git", ["ls-files"], { cwd: REPO, encoding: "utf8" }).split("\n");
     const envFiles = tracked.filter((f) => /(^|\/)\.env(\.|$)/.test(f) && !f.endsWith(".env.example"));
