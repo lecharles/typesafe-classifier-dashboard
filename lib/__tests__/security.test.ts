@@ -100,6 +100,17 @@ describe("CSP — next.config headers(), pinned from the real config file", () =
   });
 });
 
+/* Live-key shapes. Module scope so the tree scan AND the bite-check share
+ * ONE regex — the scan can never be quietly de-armed while tests stay green.
+ * C-1213 fix, no backdating: the committed 12-12 HEAD was RED — the suite
+ * went green only while this file was still UNTRACKED (the scan walks
+ * git ls-files), and once committed the scanner ate the test's own
+ * vck_-shaped canary. Fixed by splitting the canary LITERAL (the runtime
+ * key is still whole), never by blinding the scan — and the bite-check
+ * below proves every shape still catches a synthetic key. */
+const TOKEN =
+  /(vck_[A-Za-z0-9]{6,}|sk-ant-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{20,})/;
+
 /* ===================== B. KEY HANDLING — THE CANARY ===================== */
 
 const QUESTIONS = { q: { type: "noul" as const, instructions: "does it?" } };
@@ -167,7 +178,10 @@ describe("the bearer key rides the transport, NEVER the trace or an error messag
   });
 
   it("gateway path: chat completion answers, and the gateway key never enters the trace", async () => {
-    const CANARY = "vck_CANARY-gateway-77ab";
+    // SPLIT literal — the runtime key is still a whole vck_-shaped string
+    // (that is what the transport assertions prove), but the tree scanner
+    // below must never match this file's own fake (C-1213 fix).
+    const CANARY = "vck_" + "CANARY-gateway-77ab";
     env("AI_GATEWAY_API_KEY", CANARY);
     env("TYPESAFE_API_KEY", undefined);
     const calls = mockFetch(() => ({
@@ -228,7 +242,6 @@ describe("the tree keeps its promises", () => {
   it("no live token shapes anywhere in git-tracked text files", () => {
     const tracked = execFileSync("git", ["ls-files"], { cwd: REPO, encoding: "utf8" }).split("\n").filter(Boolean);
     const TEXT = new Set([".ts", ".tsx", ".js", ".mjs", ".json", ".md", ".sh", ".html", ".css", ".yaml", ".yml", ".txt"]);
-    const TOKEN = /(vck_[A-Za-z0-9]{6,}|sk-ant-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{20,})/;
     let scanned = 0;
     for (const f of tracked) {
       if (!TEXT.has(extname(f))) continue;
