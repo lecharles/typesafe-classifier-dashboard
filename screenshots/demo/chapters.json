@@ -1,0 +1,42 @@
+[
+  {
+    "beat": "home",
+    "t": 2.3,
+    "note": "the hub front door: 20 surfaces, Levels 1–20"
+  },
+  {
+    "beat": "playground-open",
+    "t": 4.3,
+    "note": "state + Choice/Score/Noul questions pre-filled, live through the gateway"
+  },
+  {
+    "beat": "playground-honest-402",
+    "t": 5.2,
+    "note": "gateway credit dry: the hub SURFACES the 402, never fakes an answer"
+  },
+  {
+    "beat": "skills-restored",
+    "t": 7.3,
+    "note": "real receipt restored from SQLite — run skills-f3ff7915-06eb-4bee-9fd4-705ce523e639 (persisted by a live run, zero spend to replay)"
+  },
+  {
+    "beat": "hierarchy-restored",
+    "t": 9.3,
+    "note": "real receipt restored from SQLite — run hierarchy-5cf43803-b061-46b9-80e3-536c43d6906c (persisted by a live run, zero spend to replay)"
+  },
+  {
+    "beat": "iprompter-restored",
+    "t": 11.4,
+    "note": "real receipt restored from SQLite — run iprompter-fbdb31f0-7fdf-40ee-aca4-48855e75762c (persisted by a live run, zero spend to replay)"
+  },
+  {
+    "beat": "cost-ledger",
+    "t": 13.5,
+    "note": "priced from the real store: snapshot cost-31706320-1566-4ec8-b727-eb0ddbc4688b (31 rows seen · 17 skipped/refused), zero spend to replay"
+  },
+  {
+    "beat": "home-close",
+    "t": 15.7,
+    "note": "20 surfaces, one commit train — every number on this hub has code behind it"
+  }
+]

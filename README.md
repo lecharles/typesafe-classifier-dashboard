@@ -203,6 +203,9 @@ keys sourced from `~/secrets/*.env` — never in git.
   every number pinned to receipts from live runs, digits and all.
 - [docs/RETRO-NOVEMBER.md](docs/RETRO-NOVEMBER.md) — 51 visible commits, 36→719 tests,
   honest about the five dark days.
+- [docs/DEMO-WALKTHROUGH.md](docs/DEMO-WALKTHROUGH.md) — the demo film: a real screen
+  capture of the live hub with a machine-readable chapter track (`screenshots/demo/`),
+  narration pinned to the recording's actual timestamps, zero mocked data in the film.
 - [AGENTS.md](AGENTS.md) — the security mandate the whole lane runs under.
 
 ## Technologies
