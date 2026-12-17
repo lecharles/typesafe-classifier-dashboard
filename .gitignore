@@ -14,5 +14,8 @@ data/*.db
 data/*.db-wal
 data/*.db-shm
 
+# C-1214: `npm run coverage` artifact — measurements ride the ledger, the JSON never does
+coverage-tmp/
+
 # Vercel (C-1201 one-click deploy prep) — local CLI state, never in git
 .vercel/
