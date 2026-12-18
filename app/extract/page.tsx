@@ -12,6 +12,7 @@ import {
 } from "@/lib/extract";
 import { extractionCorpus } from "@/data/extraction-corpus";
 import { ConfidenceBadge } from "@/components/charts/ConfidenceBadge";
+import { BringYourOwn } from "@/components/BringYourOwn";
 
 type ExtractResponse = {
   anchor?: string;
@@ -424,6 +425,8 @@ export default function ExtractPage() {
             {raw || "extract a text to see the wire"}
           </pre>
         </div>
+
+        <BringYourOwn lane="extract" />
       </div>
     </div>
   );

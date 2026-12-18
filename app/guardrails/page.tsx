@@ -12,6 +12,7 @@ import {
   verdictBadgeClass,
 } from "@/lib/guardrails";
 import { ConfidenceBadge } from "@/components/charts/ConfidenceBadge";
+import { BringYourOwn } from "@/components/BringYourOwn";
 import { exchanges } from "@/data/exchanges";
 
 type ScreenResponse = {
@@ -380,6 +381,8 @@ export default function GuardrailsPage() {
             {raw || "screen an exchange to see the wire"}
           </pre>
         </div>
+
+        <BringYourOwn lane="guardrails" />
       </div>
     </div>
   );

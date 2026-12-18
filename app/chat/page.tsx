@@ -23,6 +23,7 @@ import {
 } from "@/lib/chat";
 import { ExportButtons } from "@/components/ExportButtons";
 import { ConfidenceBadge } from "@/components/charts/ConfidenceBadge";
+import { BringYourOwn } from "@/components/BringYourOwn";
 
 type ModerateResponse = {
   signals?: ChatSignals;
@@ -493,6 +494,8 @@ export default function ChatPage() {
             {raw || "moderate a message to see the wire"}
           </pre>
         </div>
+
+        <BringYourOwn lane="chat" />
       </div>
     </div>
   );

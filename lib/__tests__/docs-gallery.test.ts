@@ -93,7 +93,7 @@ describe("README ↔ tree — counts and paths resolve", () => {
     expect(README(), "README must state the true app/api group count").toContain(
       `${n} route groups`,
     );
-    expect(n).toBe(35);
+    expect(n).toBe(36); // 12-15 row: /api/byod joins the family (paste gate across galleries)
   });
 
   it("every backticked repo path in the README exists on disk", () => {

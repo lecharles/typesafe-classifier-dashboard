@@ -68,7 +68,7 @@ These are tested contracts, not style preferences — the suite fails if any of 
 | 12 | `/extract` | Date/value extractor (UC#8) | code detects + validates + normalizes (Feb 30 never ships) → precision ladder ⇒ resolved / guessed / vague / rejected |
 | 13 | `/chat` | Live chat filter (UC#9) | toxicity ladder → promo floor → spoiler cap ⇒ allow / hold / block + cross-batch strike ledger (watch → timeout → ban) |
 | 14 | `/entities` | Entity alignment / dedup (UC#10) | similarity ladder → conflict floor → generic cap ⇒ distinct / review / merge, contradiction-safe cluster fold |
-| 15 | `/upload` | Bring-your-own-corpus (D-era + 11-25) | quote-aware parser, official-API-only live pulls, exact-host allowlist; screens through the UC#7 ladder |
+| 15 | `/upload` | Bring-your-own-corpus (D-era + 11-25) | quote-aware parser, official-API-only live pulls, exact-host allowlist; screens through the UC#7 ladder — and since 12-15 the paste gate (`/api/byod`) rides YOUR rows through the bs / guardrails / chat / extract lanes' own ladders on their galleries |
 | 16 | `/calibration` | Calibration view (11-26) | ten fixed bins, weighted ECE, verdict thresholds — per dataset and overall via harness v2 |
 | 17 | `/cost` | Cost / token dashboard (11-27) | rate sheet as data, weighted Σcost÷Σtokens, budget verdicts, three receipt sources one ledger |
 | 18 | `/hierarchy` | Hierarchical classifier (12-07) | taxonomy tree, every node a Choice; greedy pick vs JOINT-probability beam, flips counted, near-ties held, no invented mass |
@@ -93,7 +93,7 @@ which is how the calibration bins and the cost ledger earn their numbers.
 
 ## Architecture
 
-Every page talks only to server-side API routes (**35 route groups** under `app/api/`); each
+Every page talks only to server-side API routes (**36 route groups** under `app/api/`); each
 lane has a `lib/<lane>.ts` with pure functions + zod schemas; a shared
 `lib/gateway.ts`/`lib/jev.ts` pair fronts the two backends; finished reports persist to a
 SQLite store (`lib/sqlite.ts`, node:sqlite — zero new deps) that restores on page load behind

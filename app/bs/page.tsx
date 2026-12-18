@@ -19,6 +19,7 @@ import {
 } from "@/lib/bs";
 import { ConfidenceBadge } from "@/components/charts/ConfidenceBadge";
 import { ExportButtons } from "@/components/ExportButtons";
+import { BringYourOwn } from "@/components/BringYourOwn";
 
 type ScreenResponse = {
   signals?: BsSignals;
@@ -433,6 +434,8 @@ export default function BsPage() {
             {raw || "screen an item to see the wire"}
           </pre>
         </div>
+
+        <BringYourOwn lane="bs" />
       </div>
     </div>
   );
