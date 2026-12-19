@@ -47,6 +47,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </nav>
         </header>
         <main id={SKIP_LINK_TARGET} className="container" tabIndex={-1}>{children}</main>
+        {/* C-1217: the public front door. /landing is NOT a gallery lane —
+            it is the page a first-time visitor reads before choosing one. */}
+        <footer className="container" style={{ padding: "18px 0 28px", textAlign: "center" }}>
+          <Link href="/landing" className="muted">New here? What this hub is — the public landing page</Link>
+        </footer>
       </body>
     </html>
   );

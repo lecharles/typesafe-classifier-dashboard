@@ -56,7 +56,7 @@ These are tested contracts, not style preferences — the suite fails if any of 
 |-------|-------|------|-----------------|
 | 1 | `/playground` | Playground | classify any text live, raw request/response in `?dev=1` |
 | 2 | `/emails` | Email triage | category · urgency · priority (+ click-to-filter, row drill-over) |
-| 3 | `/youtube` | YouTube analyzer | topic · clickbait · sentiment · promo/news |
+| 3 | `/youtube` | YouTube analyzer | topic · clickbait · sentiment · promo/news (+ C-1216 strict LIVE door: official API only, refuses loudly, never a sample in disguise) |
 | 4 | `/dispatch` | Tool dispatcher (UC#1) | 5-function registry, every arg a Choice; plan/execute behind two confidence gates |
 | 5 | `/router` | Model router (UC#2) | risk floor → difficulty ladder → code floor → confidence bump ⇒ cheap / mid / frontier |
 | 6 | `/guardrails` | LLM guardrails (UC#3) | category & disposition floors → severity ladder → jailbreak/leak floors ⇒ pass / review / block |
@@ -206,6 +206,10 @@ keys sourced from `~/secrets/*.env` — never in git.
 - [docs/DEMO-WALKTHROUGH.md](docs/DEMO-WALKTHROUGH.md) — the demo film: a real screen
   capture of the live hub with a machine-readable chapter track (`screenshots/demo/`),
   narration pinned to the recording's actual timestamps, zero mocked data in the film.
+- `/landing` (`app/landing/page.tsx`) — the public landing page (C-1217): the front door
+  for a first-time visitor — what the hub is, every lane it ships, the eight laws. Fully
+  static, zero client JS, zero API calls; `lib/landing.ts` is its data and
+  `lib/__tests__/landing.test.ts` pins it to the real nav.
 - [AGENTS.md](AGENTS.md) — the security mandate the whole lane runs under.
 
 ## Technologies
