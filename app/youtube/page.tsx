@@ -53,6 +53,11 @@ export default function YouTubePage() {
   const [asc, setAsc] = useState(false);
   // D7 shared dev view: ?dev=1 reveals per-item raw Jev payloads.
   const [dev, setDev] = useState(false);
+  // C-1216: the LIVE door — strict official-API pull, honest refusal, counted drops.
+  const [liveQuery, setLiveQuery] = useState("");
+  const [liveBusy, setLiveBusy] = useState(false);
+  const [liveError, setLiveError] = useState<string | null>(null);
+  const [liveInfo, setLiveInfo] = useState<{ fetchedAt: string; dropped: number } | null>(null);
   useEffect(() => {
     setDev(new URLSearchParams(window.location.search).get("dev") === "1");
   }, []);
@@ -73,13 +78,37 @@ export default function YouTubePage() {
   const byId = useMemo(() => new Map(videos.map((v) => [v.id, v])), [videos]);
   const backend = ok[0]?.result ? `${ok[0].result.provider} · ${ok[0].result.model}` : "";
 
-  function analyze() {
-    const subset = videos.slice(0, limit);
+  function analyze(list?: Video[]) {
+    const pool = list ?? videos;
+    const subset = pool.slice(0, limit);
     setFilter(null);
     run(
       subset.map((v) => ({ id: v.id, state: `Title: ${v.title}\nChannel: ${v.channel}\nDescription: ${v.description}` })),
       YOUTUBE_QUESTIONS,
     );
+  }
+
+  async function pullLive() {
+    setLiveBusy(true);
+    setLiveError(null);
+    try {
+      const q = liveQuery.trim();
+      const res = await fetch(`/api/youtube?live=1${q ? `&q=${encodeURIComponent(q)}` : ""}`);
+      const d = await res.json();
+      if (d.source !== "live") {
+        // the refusal rides the page VERBATIM — never a quiet downgrade to sample data
+        setLiveError(d.error || `live pull failed (HTTP ${res.status})`);
+        return;
+      }
+      setVideos(d.videos);
+      setSource("live");
+      setLiveInfo({ fetchedAt: d.fetchedAt, dropped: (d.dropped ?? []).length });
+      analyze(d.videos); // end-to-end: LIVE rows through the same question ladder
+    } catch (err) {
+      setLiveError(err instanceof Error ? err.message : "live pull request failed");
+    } finally {
+      setLiveBusy(false);
+    }
   }
 
   // Build rows once; filters and sorts derive from them.
@@ -169,10 +198,44 @@ export default function YouTubePage() {
               <option value={videos.length || 50}>All {videos.length || 50}</option>
             </select>
           </label>
-          <button onClick={analyze} disabled={loading || !videos.length}>
+          <button onClick={() => analyze()} disabled={loading || !videos.length}>
             {loading ? "Analyzing…" : `Analyze ${Math.min(limit, videos.length)}`}
           </button>
         </div>
+      </div>
+
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="row between" style={{ flexWrap: "wrap", gap: 10 }}>
+          <strong>Live data — official YouTube Data API v3</strong>
+          <div className="row" style={{ gap: 8 }}>
+            <input
+              type="search"
+              placeholder="search the real feed…"
+              value={liveQuery}
+              onChange={(e) => setLiveQuery(e.target.value)}
+              aria-label="Live YouTube search query"
+              style={{ flex: 1, minWidth: 220 }}
+            />
+            <button onClick={pullLive} disabled={liveBusy}>
+              {liveBusy ? "Pulling live…" : "Pull live"}
+            </button>
+          </div>
+        </div>
+        <p className="muted" style={{ fontSize: 12.5, margin: "8px 0 0" }}>
+          strict lane: https + exact-host allowlist + pinned /youtube/v3/ path; junk items dropped
+          AND counted; no key or a dead wire REFUSES loudly — the bundled sample never rides this
+          path (provenance never lies). Pulled rows run the same question ladder as the demo.
+        </p>
+        {liveError && (
+          <div className="error-banner" style={{ marginTop: 10 }}>live pull refused: {liveError}</div>
+        )}
+        {liveInfo && source === "live" && (
+          <div className="row" style={{ gap: 10, marginTop: 8, fontSize: 12.5 }}>
+            <span className="badge good">LIVE</span>
+            <span className="muted mono">{videos.length} real videos · fetched {liveInfo.fetchedAt}</span>
+            {liveInfo.dropped > 0 && <span className="pill">{liveInfo.dropped} API items dropped, counted</span>}
+          </div>
+        )}
       </div>
 
       {ok.length > 0 && (
