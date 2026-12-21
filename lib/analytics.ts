@@ -21,9 +21,14 @@
  *    COUNTED. Junk is never silently swallowed; it rides the receipt.
  *  - VALIDATE IN CODE: the lane registry is the nav (contract-tested);
  *    unknown lanes REFUSE at the intake wall by name. Timestamps are
- *    server-generated (a client never brings its own clock); the day
- *    bucket is DERIVED from the timestamp, never accepted — a liar's
- *    day fails the guard on read.
+ *    server-generated (a client never brings its own clock) and are
+ *    CANONICALIZED to UTC ISO before anything is derived from them
+ *    (the 12-19 bug bash: an offset instant like
+ *    2026-12-22T01:00:00+05:30 IS 2026-12-21T19:30Z — slicing its raw
+ *    string for a day bucket writes a fiction into "By UTC day"). The
+ *    day bucket is DERIVED from the canonical instant, never accepted;
+ *    the guard requires canonical `at` on every event, so a liar's
+ *    day OR a smuggled non-canonical clock fails on read.
  *  - ORDER IS A FACT: events ride in non-decreasing time order (append
  *    order); the guard checks it, so the day series cannot be shuffled
  *    into a fiction.
@@ -74,7 +79,7 @@ export const CLOCK_SKEW_MS = 5 * 60_000;
 export type AnalyticsEvent = {
   /** registry lane — the nav slug, no slashes */
   lane: string;
-  /** ISO timestamp, server clock, as recorded */
+  /** canonical UTC ISO ("...Z", ms precision), normalized at intake */
   at: string;
   /** UTC day bucket DERIVED from `at` (never accepted from a caller) */
   day: string;
@@ -137,11 +142,17 @@ export function intakeVisit(
   if (!Number.isInteger(atMs) || !Number.isInteger(nowMs) || atMs > nowMs + CLOCK_SKEW_MS) {
     return { status: "refused-clock", pruned: 0, log: { ...log, events: [...log.events], seen, refused: log.refused + 1 } };
   }
-  const day = at.slice(0, 10);
+  // CANONICALIZE FIRST (the 12-19 bug bash): the day bucket is derived
+  // from the UTC INSTANT, never from a raw caller-shaped string. An
+  // offset form like 2026-12-22T01:00:00+05:30 IS 2026-12-21T19:30Z —
+  // slicing the raw text would book a visit into a UTC day that never
+  // happened. Canonical submits round-trip byte-identical.
+  const atIso = new Date(atMs).toISOString();
+  const day = atIso.slice(0, 10);
   if (!DAY.test(day)) {
     return { status: "refused-clock", pruned: 0, log: { ...log, events: [...log.events], seen, refused: log.refused + 1 } };
   }
-  let events = [...log.events, { lane: opts.lane, at, day }];
+  let events = [...log.events, { lane: opts.lane, at: atIso, day }];
   // order is a fact the guard checks later: clamp an out-of-order append to
   // the tail time +1ms so the log stays non-decreasing (never reorder rows).
   // The clamp DERIVES its day from the clamped instant — a tail within 1ms of
@@ -256,6 +267,9 @@ export function isAnalyticsLog(payload: unknown): payload is AnalyticsLog {
     const ev = e as Record<string, unknown>;
     if (typeof ev.lane !== "string" || !LANE_SET.has(ev.lane)) return false;
     if (typeof ev.at !== "string" || !Number.isInteger(Date.parse(ev.at))) return false;
+    // the clock must be CANONICAL UTC: a smuggled offset form could hide a
+    // different instant behind a self-consistent day string (12-19 bash)
+    if (ev.at !== new Date(Date.parse(ev.at)).toISOString()) return false;
     // the day bucket is DERIVED — an event that disagrees with its own clock is a liar
     if (typeof ev.day !== "string" || ev.day !== ev.at.slice(0, 10)) return false;
     if (ev.at < prevAt) return false; // append order is a fact

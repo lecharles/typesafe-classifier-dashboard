@@ -6,8 +6,10 @@
  * clock) clicks, counted and rolled up IN CODE. This suite holds it to
  * the house laws: the intake receipt balances BY CONSTRUCTION, the
  * ranking is a total order no insertion shuffle can move, the day
- * bucket is derived (never sent), the store guard recomputes every
- * column from its own events — three flavors of liar refused — and the
+ * bucket is derived (never sent) from a CANONICAL UTC instant (the
+ * 12-19 bug bash: offset-shaped clocks are normalized at the wall),
+ * the store guard recomputes every
+ * column from its own events — four flavors of liar refused — and the
  * beacon's payload is ONLY a lane slug (pinned at the source, because
  * a footprint promise you cannot test is a footprint promise you break).
  */
@@ -348,6 +350,93 @@ describe("isAnalyticsLog — liars refused", () => {
     const lie = honest();
     lie.events = Array.from({ length: MAX_EVENTS + 1 }, () => ({ lane: "bs", at: iso("15"), day: "2026-12-15" }));
     expect(isAnalyticsLog(lie)).toBe(false);
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * The 12-19 bug bash — the clock is an INSTANT, not a string shape.
+ * The wall caught it: a caller-shaped offset timestamp like
+ * "2026-12-22T01:00:00+05:30" IS 2026-12-21T19:30Z; deriving the day
+ * by slicing the raw text booked the visit into "2026-12-22", a UTC
+ * day the click never landed in, and the self-consistent string sailed
+ * through the old guard. Intake now CANONICALIZES before deriving,
+ * and the guard refuses any non-canonical clock at read.
+ * ------------------------------------------------------------------ */
+
+describe("clock canonicalization — the day is a fact of the instant (12-19 bash)", () => {
+  it("an offset instant is stored as its true UTC instant, bucketed into the UTC day it lands in", () => {
+    const r = intakeVisit(emptyAnalyticsLog(), {
+      lane: "bs",
+      at: "2026-12-22T01:00:00+05:30",
+      now: "2026-12-22T04:00:00.000Z",
+    });
+    expect(r.status).toBe("kept");
+    expect(r.log.events[0]).toEqual({ lane: "bs", at: "2026-12-21T19:30:00.000Z", day: "2026-12-21" });
+    expect(r.day).toBe("2026-12-21");
+    expect(analyticsRollup(r.log).days).toEqual([{ day: "2026-12-21", visits: 1, lanes: 1 }]);
+  });
+
+  it("a date-only submit normalizes to UTC midnight of its real day", () => {
+    const r = intakeVisit(emptyAnalyticsLog(), { lane: "cost", at: "2026-12-17", now: iso("18") });
+    expect(r.status).toBe("kept");
+    expect(r.log.events[0]).toEqual({ lane: "cost", at: "2026-12-17T00:00:00.000Z", day: "2026-12-17" });
+  });
+
+  it("canonical submits round-trip byte-identical — normalization rewrites nothing already honest", () => {
+    const r = intakeVisit(emptyAnalyticsLog(), { lane: "bs", at: iso("15"), now: iso("15") });
+    expect(r.log.events[0].at).toBe(iso("15"));
+  });
+
+  it("the skew wall reads the instant, not the string", () => {
+    // "20:00+05:30" reads like a LATER time than the naive clock, but the
+    // instant is 14:30Z — PAST now (15:00Z). Kept, and bucketed by the instant.
+    const past = intakeVisit(emptyAnalyticsLog(), {
+      lane: "bs", at: "2026-12-21T20:00:00+05:30", now: "2026-12-21T15:00:00.000Z",
+    });
+    expect(past.status).toBe("kept");
+    expect(past.log.events[0].day).toBe("2026-12-21"); // 14:30Z, same day
+    // Mirror trap: "09:00-05:00" reads EARLIER by text but is 14:00Z — PAST,
+    // while "14:00-05:00" is 19:00Z, a full four hours past now + 5min skew.
+    const kept = intakeVisit(emptyAnalyticsLog(), {
+      lane: "bs", at: "2026-12-21T09:00:00-05:00", now: "2026-12-21T15:00:00.000Z",
+    });
+    expect(kept.status).toBe("kept"); // 14:00Z ≤ 15:00Z — a past-looking string that IS past
+    const future = intakeVisit(emptyAnalyticsLog(), {
+      lane: "bs", at: "2026-12-21T14:00:00-05:00", now: "2026-12-21T15:00:00.000Z",
+    });
+    expect(future.status).toBe("refused-clock"); // 19:00Z > 15:05Z — refused by INSTANT
+    expect(future.log.refused).toBe(1);
+  });
+
+  it("an out-of-order offset fold clamps off the CANONICAL tail, never off raw text", () => {
+    let log = feed([["chat", "2026-12-16T00:00:00.000Z"]]);
+    const r = intakeVisit(log, {
+      lane: "bs", at: "2026-12-16T02:00:00+05:30", // 12-15T20:30Z — BEFORE the tail
+      now: "2026-12-16T12:00:00.000Z",
+    });
+    expect(r.status).toBe("kept");
+    expect(r.log.events[1]).toEqual({ lane: "bs", at: "2026-12-16T00:00:00.001Z", day: "2026-12-16" });
+    expect(isAnalyticsLog(r.log)).toBe(true);
+  });
+
+  it("the guard refuses a smuggled non-canonical clock even when day matches the raw text", () => {
+    let log = feed([["bs", iso("15")], ["cost", iso("16")]]);
+    const liar = JSON.parse(JSON.stringify(log)) as AnalyticsLog;
+    liar.events[1] = { lane: "cost", at: "2026-12-16T02:00:00+07:00", day: "2026-12-16" };
+    expect(isAnalyticsLog(liar)).toBe(false); // old guard: ACCEPTED (day sliced the raw string)
+    const dateOnly = JSON.parse(JSON.stringify(log)) as AnalyticsLog;
+    dateOnly.events[0] = { lane: "bs", at: "2026-12-15", day: "2026-12-15" };
+    expect(isAnalyticsLog(dateOnly)).toBe(false);
+  });
+
+  it("a store written through the wall reloads byte-identical after normalization", () => {
+    const db = tmpDb();
+    recordVisit(db, "bs", { at: "2026-12-22T01:00:00+05:30", now: "2026-12-22T04:00:00.000Z" });
+    const { log, restored } = readAnalyticsLog(db);
+    expect(restored).not.toBeNull();
+    expect(log.events[0].at).toBe("2026-12-21T19:30:00.000Z");
+    expect(log.events[0].day).toBe("2026-12-21");
+    closeResultsDb(db);
   });
 });
 
