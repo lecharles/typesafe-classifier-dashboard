@@ -631,4 +631,24 @@ describe("Level-21 wiring", () => {
     const s = readFileSync("lib/landing.ts", "utf8");
     expect(s).toContain('{ href: "analytics", title: "Usage analytics"');
   });
+
+  it("no doc claims a 12-20 LANDING for the analytics slice (12-20 went dark — the row shipped 12-21)", () => {
+    // A screenshot date is a capture fact (12-20 is true — the shot was taken then);
+    // a SHIP date is a claim about GitHub, and GitHub saw nothing on 12-20.
+    const flat = (s: string) => s.replace(/\s+/g, " ");
+    const readme = flat(readFileSync("README.md", "utf8"));
+    const demo = flat(readFileSync("docs/DEMO-WALKTHROUGH.md", "utf8"));
+    expect(readme, "README names the real ship date next to the capture date").toContain(
+      "`/analytics` shot 2026-12-20 with its slice SHIPPED 2026-12-21",
+    );
+    expect(demo, "the walkthrough names the real ship date").toContain(
+      "Freshness note (C-1218, shipped 12-21)",
+    );
+    // the banned shape: a ship claim dated to the dark day
+    for (const [name, s] of [["README.md", readme], ["DEMO-WALKTHROUGH", demo]] as const) {
+      expect(s, `${name} must not date the analytics LANDING to 12-20`).not.toMatch(
+        /analytics[^\n]{0,40}\b(added|landed|shipped)\b[^\n]{0,12}(2026-)?12-20\b(?!-)/i,
+      );
+    }
+  });
 });

@@ -124,9 +124,9 @@ browser ──POST──▶ /api/<lane>[-batch]        (zod refuses junk at the 
 
 ## Gallery
 
-From the live hub (v0.2.0 train — 20 lanes captured 2026-12-12, `/analytics` added
-2026-12-20), one shot per surface — regenerate with `npm run screenshots` against a
-running server:
+From the live hub (v0.2.0 train — 20 lanes captured 2026-12-12, `/analytics` shot
+2026-12-20 with its slice SHIPPED 2026-12-21), one shot per surface — regenerate with
+`npm run screenshots` against a running server:
 
 | | |
 |---|---|
