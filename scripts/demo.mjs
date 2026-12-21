@@ -97,9 +97,9 @@ async function restoredBeat(route, label) {
   await sleep(1400); // let the viewer read the board
 }
 
-// ---- 1. HOME — the 20-card gallery --------------------------------------
+// ---- 1. HOME — the 21-card gallery --------------------------------------
 await goto("/");
-beat("home", "the hub front door: 20 surfaces, Levels 1–20");
+beat("home", "the hub front door: 21 surfaces, Levels 1–21");
 await page.locator('a.card[href="/iprompter"]').scrollIntoViewIfNeeded();
 await sleep(1200);
 
@@ -145,7 +145,7 @@ await sleep(1600);
 
 // ---- 7. HOME close ------------------------------------------------------
 await goto("/");
-beat("home-close", "20 surfaces, one commit train — every number on this hub has code behind it");
+beat("home-close", "21 surfaces, one commit train — every number on this hub has code behind it");
 await sleep(900);
 
 // ---- seal the artifact ----------------------------------------------------

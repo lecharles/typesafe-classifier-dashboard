@@ -9,6 +9,12 @@ law applied to a video.
 
 ## What the film proves
 
+**Freshness note (C-1218, 12-20):** this film was captured 12-15, when the hub shipped
+20 surfaces; Level 21 (`/analytics`) landed after it. The narration below describes the
+film as it exists; the capture script's beat literals already say 21, so the next
+re-record (`node scripts/demo.mjs` against a running hub) ships a film and doc that
+match the current hub in the same commit.
+
 The hub is shown **as it is, on the wire it actually paid for**. Every receipt on screen is
 real: the restored lanes replay live runs persisted to the SQLite store (the law: *the run
 survives a restart*), and the playground beat films the hub **degrading honestly** — gateway

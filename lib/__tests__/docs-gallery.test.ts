@@ -55,13 +55,13 @@ function pngSize(p: string): { bytes: number; w: number; h: number } {
   return { bytes: buf.length, w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
 }
 
-describe("README ↔ nav — the 20 surfaces are ONE list", () => {
+describe("README ↔ nav — the 21 surfaces are ONE list", () => {
   const NAV = navHrefs();
 
-  it("the nav owns 20 lanes and the home cards match it exactly", () => {
-    expect(NAV.length, "nav hrefs parsed").toBe(20);
+  it("the nav owns 21 lanes and the home cards match it exactly", () => {
+    expect(NAV.length, "nav hrefs parsed").toBe(21);
     expect(cardHrefs()).toEqual(NAV); // same hrefs, same order
-    expect(levelCount()).toBe(20);
+    expect(levelCount()).toBe(21);
   });
 
   it("README states the real surface count", () => {
@@ -71,7 +71,7 @@ describe("README ↔ nav — the 20 surfaces are ONE list", () => {
   it("the lane table lists every nav route, once each, with its level", () => {
     const md = README();
     const rows = [...md.matchAll(/^\| (\d+) \| `(\/[a-z0-9-]+)` \|/gm)];
-    expect(rows.length, "README lane-table rows").toBe(20);
+    expect(rows.length, "README lane-table rows").toBe(21);
     const seen = rows.map((r) => r[2].slice(1));
     expect(new Set(seen).size, "no lane listed twice").toBe(seen.length);
     for (const href of NAV) {
@@ -93,7 +93,7 @@ describe("README ↔ tree — counts and paths resolve", () => {
     expect(README(), "README must state the true app/api group count").toContain(
       `${n} route groups`,
     );
-    expect(n).toBe(36); // 12-15 row: /api/byod joins the family (paste gate across galleries)
+    expect(n).toBe(37); // 12-18 row: /api/analytics joins the family (anonymous lane-click beacon)
   });
 
   it("every backticked repo path in the README exists on disk", () => {
@@ -142,7 +142,7 @@ describe("the screenshot gallery — fresh, real, and complete", () => {
     return [...README().matchAll(/!\[[^\]]*\]\((screenshots\/[^)\s]+)\)/g)].map((m) => m[1]);
   }
 
-  it("the README gallery references one shot per surface (home + 20 lanes)", () => {
+  it("the README gallery references one shot per surface (home + 21 lanes)", () => {
     const r = refs();
     expect(r.length, "gallery image refs").toBe(navHrefs().length + 1);
     expect(new Set(r).size, "no image referenced twice").toBe(r.length);

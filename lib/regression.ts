@@ -4,7 +4,7 @@
  * Every lane on this dashboard answers the same question in a different
  * shape, and every daily slice has hardened ONE of them. This row walks
  * ALL of them: a single regression receipt proves that every gallery
- * item — all 20 home cards — still survives its live code path end to
+ * item — all 21 home cards — still survives its live code path end to
  * end with the invariants the shipped UI depends on:
  *
  *   corpus → real batch runner (the exact function the /api route calls)
@@ -90,6 +90,14 @@ import {
   type IpVerdict,
 } from "@/lib/iprompter";
 import {
+  emptyAnalyticsLog,
+  intakeVisit,
+  analyticsRollup,
+  analyticsExportRows,
+  analyticsRunSummary,
+  isAnalyticsLog,
+} from "@/lib/analytics";
+import {
   CAL_BIN_COUNT,
   buildCalibrationTable,
   calPointsFromHarness,
@@ -146,6 +154,7 @@ export const GALLERY_SURFACES: readonly GallerySurface[] = [
   { id: "hierarchy", level: "Level 18", title: "Hierarchical classifier", page: "/hierarchy", api: "/api/hierarchy + /api/hierarchy-batch" },
   { id: "skills", level: "Level 19", title: "Skill suggester (agent catalogs)", page: "/skills", api: "/api/skills + /api/skills-batch" },
   { id: "iprompter", level: "Level 20", title: "Intelliprompter (live tick-off)", page: "/iprompter", api: "/api/iprompter + /api/iprompter-batch" },
+  { id: "analytics", level: "Level 21", title: "Usage analytics", page: "/analytics", api: "/api/analytics" },
 ];
 
 /** The fixed anchor the extraction walk uses — relative dates must pin, not drift. */
@@ -939,6 +948,55 @@ const probes: Record<string, (ctx: WalkCtx) => Promise<RegressionCheck[]>> = {
       C("board-the-rows-do-not-justify-refused", !isIpBatchReport(lieBoard)),
       C("summary-recomputes", summary.compared === report.items.length && summary.errors === t.errors),
       C("exports-ride-the-report", pairRows.length === report.items.length && boardRows.length === report.boards.length),
+    ];
+  },
+
+  /* Level 21 — Usage analytics: the intake receipt balances by
+     construction, the ranking is a total order decided in code, and a
+     log that lies about its own clicks cannot pass its own guard. */
+  async analytics() {
+    let log = emptyAnalyticsLog();
+    const at = (d: string) => `2026-12-${d}T09:00:00.000Z`;
+    const feed: [string, string][] = [
+      ["bs", at("15")], ["bs", at("16")], ["bs", at("17")],
+      ["cost", at("15")], ["cost", at("16")],
+      ["iprompter", at("16")],
+    ];
+    for (const [lane, when] of feed) {
+      const r = intakeVisit(log, { lane, at: when, now: when });
+      if (r.status !== "kept") return [C("shipped-feed-kept", false, `${lane}@${when} → ${r.status}`)];
+      log = r.log;
+    }
+    // junk at the wall: unknown lane + a client that brings its own future
+    const junk = intakeVisit(log, { lane: "cryptocourier", at: at("18"), now: at("18") });
+    log = junk.log;
+    const future = intakeVisit(log, { lane: "bs", at: "2099-01-01T00:00:00.000Z", now: at("18") });
+    log = future.log;
+    const roll = analyticsRollup(log);
+    const rows = analyticsExportRows(roll);
+    const sum = analyticsRunSummary(log);
+    // three liars, each refused: a padded receipt, a smuggled day bucket,
+    // and a shuffled (out-of-order) event tail
+    const padded = JSON.parse(JSON.stringify(log));
+    padded.seen += 1;
+    const lieDay = JSON.parse(JSON.stringify(log));
+    lieDay.events[0] = { ...lieDay.events[0], day: "1999-01-01" };
+    const shuffled = JSON.parse(JSON.stringify(log));
+    [shuffled.events[0], shuffled.events[1]] = [shuffled.events[1], shuffled.events[0]];
+    return [
+      C("intake-receipt-balances", log.seen === log.events.length + log.pruned + log.refused,
+        `seen ${log.seen} vs kept ${log.events.length} + pruned ${log.pruned} + refused ${log.refused}`),
+      C("junk-counted-not-swallowed", junk.status === "refused-lane" && future.status === "refused-clock" && log.refused === 2),
+      C("rollup-ranked-in-code", roll.top?.lane === "bs" && roll.lanes[1]?.lane === "cost" && roll.lanes[2]?.lane === "iprompter",
+        roll.lanes.map((l) => `${l.lane}:${l.visits}`).join(" ")),
+      C("shares-sum-to-the-kept-total", roll.lanes.reduce((s, l) => s + l.visits, 0) === log.events.length),
+      C("days-derived-never-sent", roll.days.length === 3 && roll.days[0].day === "2026-12-15" && roll.days.every((d, i) => i === 0 || d.day > roll.days[i - 1].day)),
+      C("log-passes-its-own-store-guard", isAnalyticsLog(log)),
+      C("padded-receipt-refused", !isAnalyticsLog(padded)),
+      C("smuggled-day-refused", !isAnalyticsLog(lieDay)),
+      C("out-of-order-tail-refused", !isAnalyticsLog(shuffled)),
+      C("summary-recomputes", sum.compared === log.seen && sum.errors === log.refused),
+      C("exports-ride-the-rollup", rows.length === roll.lanes.length && rows.every((r) => r.lane !== "")),
     ];
   },
 };

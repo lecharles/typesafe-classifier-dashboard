@@ -89,4 +89,5 @@ export const LANDING_LANES: LandingLane[] = [
   { href: "hierarchy", title: "Hierarchical classifier", blurb: "C-1207: a tree where every node asks its own Jev Choice — greedy vs probability-beam walks, the disagreement FLIP counted, never smoothed." },
   { href: "skills", title: "Skill suggester", blurb: "UC#11: adopt / bench / skip for agent catalogs — the model never installs; risk caps adoption and the GAP is the product answer." },
   { href: "iprompter", title: "Intelliprompter", blurb: "C-1209: a live feed meets a checklist — tick / probe / park per question, and the board remembers when it closed and how often it reopened." },
+  { href: "analytics", title: "Usage analytics", blurb: "C-1218: which use-cases get clicked — an anonymous visit beacon counted in code, persisted behind the never-trust-a-payload guard, rolled up per lane and per day." },
 ];

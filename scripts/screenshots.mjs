@@ -1,5 +1,5 @@
-// C-1206 (refreshed C-1207, C-1208, C-1209): drives the RUNNING hub with headless
-// Chromium and captures a fresh screenshot of EVERY lane into ./screenshots — home + all 20
+// C-1206 (refreshed C-1207, C-1208, C-1209, C-1218): drives the RUNNING hub with headless
+// Chromium and captures a fresh screenshot of EVERY lane into ./screenshots — home + all 21
 // gallery surfaces,
 // each shot earned the same way the user earns it: the page's own rung-5 batch
 // (or its real restore-from-SQLite banner) against the live backend. No mocked
@@ -47,7 +47,7 @@ async function runBatch5(route, name) {
   await shot(name);
 }
 
-// 1. Home — the 20-card gallery, fully prerendered
+// 1. Home — the 21-card gallery, fully prerendered
 await goto("/");
 await shot("00-home", 800);
 
@@ -137,6 +137,21 @@ await runBatch5("/skills", "19-skills");
 
 // 21. Intelliprompter — the tick-off walk on its first ladder rung
 await runBatch5("/iprompter", "20-iprompter");
+
+// 22. Usage analytics — the real store rollup after the day's clicks; an empty
+// store would honestly show "nothing counted yet", so record a few clicks the
+// way a visitor does (POST the beacon) before reading the receipt back.
+for (const lane of ["bs", "iprompter", "cost", "bs", "analytics"]) {
+  await fetch(`${BASE}/api/analytics`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ lane }),
+  }).catch(() => {});
+}
+await goto("/analytics");
+await page.getByRole("button", { name: "Re-read store", exact: true })
+  .waitFor({ timeout: 30000 }).catch(() => {});
+await shot("21-analytics");
 
 await browser.close();
 console.log(`done — gallery refreshed against ${BASE}`);

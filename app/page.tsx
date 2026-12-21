@@ -121,6 +121,12 @@ const cards = [
     title: "Intelliprompter (live tick-off)",
     body: "C-1209 prototype: a live feed meets a checklist — per (session, question) pair the hub asks answered (Score, silent→verbatim) + contradicted (Noul), and CODE decides tick / probe / park by the ladder. A contradicted record never closes a box on a score's word (the floor caps the tick to probe — routes, never separates); uncertain never ticks a line (doubt moves tick→probe and NOTHING else — a park is an exclusion and exclusions need evidence); and the fold answers the product question: what do I ask NEXT? The ladder walks the FEED itself — rung 5 ticks against turns 1–5, All against the whole transcript — so a question can be silent at rung 5 and TICKED at rung 10; the tick-off ledger folds each rung exactly once and remembers WHEN each box closed and how many times a contradiction reopened it. 12 pairs over 4 synthetic sessions, the store guard REPLAYS the ladder and RECOMPUTES every board — a liar cannot reload.",
   },
+  {
+    href: "/analytics",
+    num: "Level 21",
+    title: "Usage analytics",
+    body: "C-1218: which use-cases get clicked — an anonymous lane-click beacon feeds the store, and CODE rolls it up: a balanced intake receipt (seen = kept + pruned + refused by construction), a visits-desc → lane-asc ranking, per-UTC-day series from derived (never sent) buckets, and a guard that recomputes every column from its own events — a log that lies about its own traffic cannot reload and cannot be written. No user ids, no cookies, no third parties; an empty store answers zero, never invented traffic.",
+  },
 ];
 
 export default function Home() {
@@ -137,7 +143,7 @@ export default function Home() {
           ul/li, not role="listitem" on the anchor: an explicit listitem
           role would STEAL the link role from the card — a list must wrap
           its links, never replace them. */}
-      <h2 id="gallery-heading" className="sr-only">Dashboard gallery — 20 levels</h2>
+      <h2 id="gallery-heading" className="sr-only">Dashboard gallery — 21 levels</h2>
       <ul className="home-cards" aria-labelledby="gallery-heading">
         {cards.map((c) => (
           <li key={c.href}>

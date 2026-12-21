@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SKIP_LINK_TARGET } from "@/lib/a11y";
+import VisitTracker from "@/components/VisitTracker";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ const nav = [
   { href: "/hierarchy", label: "Hierarchy" },
   { href: "/skills", label: "Skills" },
   { href: "/iprompter", label: "Intelliprompter" },
+  { href: "/analytics", label: "Analytics" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -46,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             ))}
           </nav>
         </header>
+        <VisitTracker />
         <main id={SKIP_LINK_TARGET} className="container" tabIndex={-1}>{children}</main>
         {/* C-1217: the public front door. /landing is NOT a gallery lane —
             it is the page a first-time visitor reads before choosing one. */}
