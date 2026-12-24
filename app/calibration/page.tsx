@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   CAL_GAP_WARN,
   calibrationExportRows,
@@ -186,6 +187,9 @@ export default function CalibrationPage() {
   return (
     <div>
       <h1>Calibration — confidence vs correctness</h1>
+      <div className="row" style={{ gap: 10, margin: "2px 0 6px" }}>
+        <Link href="/calibration/deep">Open the deep dive → Brier identity, sharpness, bin drill, drift</Link>
+      </div>
       <p className="subtitle">
         11-26 · the only question a confidence number is allowed to answer is{" "}
         <strong>how often is it right</strong>. Ten fixed 0.1-wide bins, accuracy vs stated
