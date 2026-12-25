@@ -202,10 +202,14 @@ keys sourced from `~/secrets/*.env` — never in git.
 - [docs/COMMIT-TRAIN-DECEMBER.md](docs/COMMIT-TRAIN-DECEMBER.md) — the armed all-TODO snapshot.
 - [docs/ROADMAP-YEAR-END.md](docs/ROADMAP-YEAR-END.md) / [docs/ROADMAP-V2.md](docs/ROADMAP-V2.md)
   / [docs/ROADMAP.md](docs/ROADMAP.md) — the calendars the train burns.
-- [docs/CASE-STUDIES/](docs/CASE-STUDIES/) — dispatcher, router, guardrails: real prose with
-  every number pinned to receipts from live runs, digits and all.
+- [docs/CASE-STUDIES/](docs/CASE-STUDIES/) — five studies: dispatcher, router, guardrails, memory
+  curator, BS detector — real prose with every number pinned to receipts on disk (live jev runs
+  where credits allowed, deterministic emulated walks where they didn't; the docs say which),
+  digits and all.
 - [docs/RETRO-NOVEMBER.md](docs/RETRO-NOVEMBER.md) — 51 visible commits, 36→719 tests,
   honest about the five dark days.
+- [docs/YEAR-JOURNAL-2026.md](docs/YEAR-JOURNAL-2026.md) — the year as the train saw it: lit and
+  dark days re-derived from `git log`, numbers pinned as floors by `lib/__tests__/year-journal.test.ts`.
 - [docs/DEMO-WALKTHROUGH.md](docs/DEMO-WALKTHROUGH.md) — the demo film: a real screen
   capture of the live hub with a machine-readable chapter track (`screenshots/demo/`),
   narration pinned to the recording's actual timestamps, zero mocked data in the film.

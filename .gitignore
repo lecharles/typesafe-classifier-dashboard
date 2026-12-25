@@ -19,3 +19,6 @@ coverage-tmp/
 
 # Vercel (C-1201 one-click deploy prep) — local CLI state, never in git
 .vercel/
+
+# build artifact churn (C-1225 hygiene) — incremental tsc state, never a change worth lighting a day for
+tsconfig.tsbuildinfo
