@@ -1,0 +1,35 @@
+{
+  "classifier": "gallery-walk-emulated (lib/regression makeEmulatedClassify)",
+  "nature": "DETERMINISTIC EMULATED RUN — zero model spend, content-keyed, byte-reproducible. NOT a live jev receipt: the AI Gateway answers 402 Payment Required on 2026-12-24 (credits dead — ROADMAP-YEAR-END standing risk #4).",
+  "recordedAt": "2026-12-24T13:30:00.000Z",
+  "result": {
+    "request": "From now on, always use pnpm instead of npm in this repo.",
+    "answer": "Understood — pnpm for installs and scripts from here on.",
+    "signals": {
+      "reuse": 4,
+      "durable": 0.83,
+      "pii": 0.42,
+      "confidence": 0.9
+    },
+    "decision": {
+      "membership": "keep",
+      "reasons": [
+        "reuse 4.0 ≥ keep gate 2.5 — this pays off again",
+        "memory verdict: keep (written to long-term memory)"
+      ]
+    },
+    "gates": {
+      "keepAt": 2.5,
+      "forgetAt": 0.5,
+      "piiBlockAt": 0.5,
+      "durableFloor": 0.5,
+      "lowConfBump": 0.6
+    },
+    "model": "gallery-walk-emulated",
+    "provider": "gateway",
+    "usage": {
+      "input_tokens": 104,
+      "output_tokens": 14
+    }
+  }
+}

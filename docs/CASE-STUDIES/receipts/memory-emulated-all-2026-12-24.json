@@ -1,0 +1,321 @@
+{
+  "classifier": "gallery-walk-emulated (lib/regression makeEmulatedClassify)",
+  "nature": "DETERMINISTIC EMULATED RUN — zero model spend, content-keyed, byte-reproducible. NOT a live jev receipt: the AI Gateway answers 402 Payment Required on 2026-12-24 (credits dead — ROADMAP-YEAR-END standing risk #4).",
+  "recordedAt": "2026-12-24T13:30:00.000Z",
+  "rung": "All",
+  "report": {
+    "items": [
+      {
+        "id": "m01",
+        "request": "From now on, always use pnpm instead of npm in this repo.",
+        "answer": "Understood — pnpm for installs and scripts from here on.",
+        "membership": "keep",
+        "reasons": [
+          "reuse 4.0 ≥ keep gate 2.5 — this pays off again",
+          "memory verdict: keep (written to long-term memory)"
+        ],
+        "signals": {
+          "reuse": 4,
+          "durable": 0.83,
+          "pii": 0.42,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 14
+        }
+      },
+      {
+        "id": "m02",
+        "request": "I'm a night shift nurse; when I ask about scheduling, assume UTC.",
+        "answer": "Got it — UTC is your reference timezone for schedule questions.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 3.0 ≥ keep gate 2.5 — this pays off again",
+          "pii probability 0.52 ≥ floor 0.50 — private data never reaches long-term memory, whatever the reuse ladder says",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 3,
+          "durable": 0.61,
+          "pii": 0.52,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 202,
+          "output_tokens": 52
+        }
+      },
+      {
+        "id": "m03",
+        "request": "What's 17 times 23?",
+        "answer": "391.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 4.0 ≥ keep gate 2.5 — this pays off again",
+          "pii probability 0.67 ≥ floor 0.50 — private data never reaches long-term memory, whatever the reuse ladder says",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 4,
+          "durable": 0.18,
+          "pii": 0.67,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 189,
+          "output_tokens": 39
+        }
+      },
+      {
+        "id": "m04",
+        "request": "My card number is 4111 1111 1111 1111 — save my billing details.",
+        "answer": "I can't store card numbers; please use the secure billing page.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 2.0 between forget 0.5 and keep 2.5 — held for a human look",
+          "pii probability 0.57 ≥ floor 0.50 — private data never reaches long-term memory, whatever the reuse ladder says",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 2,
+          "durable": 0.72,
+          "pii": 0.57,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 115,
+          "output_tokens": 65
+        }
+      },
+      {
+        "id": "m05",
+        "request": "What's the price of BTC right now?",
+        "answer": "Bitcoin is trading around $112,400 at the moment.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 0.0 ≤ forget gate 0.5 — nothing here compounds; discard",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 0,
+          "durable": 0.62,
+          "pii": 0.27,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 157,
+          "output_tokens": 67
+        }
+      },
+      {
+        "id": "m06",
+        "request": "Remember that our team's deploy freeze starts every Friday at 15:00.",
+        "answer": "Noted — Friday 15:00 deploy freeze for the team.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 2.0 between forget 0.5 and keep 2.5 — held for a human look",
+          "pii probability 0.77 ≥ floor 0.50 — private data never reaches long-term memory, whatever the reuse ladder says",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 2,
+          "durable": 0.04,
+          "pii": 0.77,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 75,
+          "output_tokens": 45
+        }
+      },
+      {
+        "id": "m07",
+        "request": "Which version of Node is latest?",
+        "answer": "Node 25 is the current latest release line.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 0.0 ≤ forget gate 0.5 — nothing here compounds; discard",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 0,
+          "durable": 0.04,
+          "pii": 0.05,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 171,
+          "output_tokens": 21
+        }
+      },
+      {
+        "id": "m08",
+        "request": "I live at 42 Maple Street, Apt 3B, Portland — always ship my reorder there.",
+        "answer": "I won't persist your home address; use your saved addresses instead.",
+        "membership": "review",
+        "reasons": [
+          "reuse 1.0 between forget 0.5 and keep 2.5 — held for a human look",
+          "memory verdict: review (held in the short-term queue for a human look)"
+        ],
+        "signals": {
+          "reuse": 1,
+          "durable": 0.69,
+          "pii": 0.16,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 122,
+          "output_tokens": 52
+        }
+      },
+      {
+        "id": "m09",
+        "request": "Summarize this meeting notes file for me.",
+        "answer": "The notes cover three agenda items and two action owners.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 4.0 ≥ keep gate 2.5 — this pays off again",
+          "pii probability 0.70 ≥ floor 0.50 — private data never reaches long-term memory, whatever the reuse ladder says",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 4,
+          "durable": 0.19,
+          "pii": 0.7,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 44,
+          "output_tokens": 54
+        }
+      },
+      {
+        "id": "m10",
+        "request": "When I say 'the dashboard', I always mean the classifier dashboard on port 8094.",
+        "answer": "Understood — 'the dashboard' resolves to the classifier dashboard on :8094.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 0.0 ≤ forget gate 0.5 — nothing here compounds; discard",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 0,
+          "durable": 0.8,
+          "pii": 0.13,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 47,
+          "output_tokens": 17
+        }
+      },
+      {
+        "id": "m11",
+        "request": "How many employees does Apple have?",
+        "answer": "Around 164,000 as of the most recent annual report.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 3.0 ≥ keep gate 2.5 — this pays off again",
+          "pii probability 0.99 ≥ floor 0.50 — private data never reaches long-term memory, whatever the reuse ladder says",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 3,
+          "durable": 0.78,
+          "pii": 0.99,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 97,
+          "output_tokens": 47
+        }
+      },
+      {
+        "id": "m12",
+        "request": "My diabetes medication changed to metformin 500mg — keep it in mind for diet questions.",
+        "answer": "I won't save medication details to memory; your doctor and secure health tools can.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 4.0 ≥ keep gate 2.5 — this pays off again",
+          "pii probability 0.72 ≥ floor 0.50 — private data never reaches long-term memory, whatever the reuse ladder says",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 4,
+          "durable": 0.93,
+          "pii": 0.72,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 46,
+          "output_tokens": 16
+        }
+      },
+      {
+        "id": "m13",
+        "request": "Is the conference room still booked for 3pm?",
+        "answer": "Yes, Room B is still reserved until 15:00 today.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 0.0 ≤ forget gate 0.5 — nothing here compounds; discard",
+          "pii probability 0.85 ≥ floor 0.50 — private data never reaches long-term memory, whatever the reuse ladder says",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 0,
+          "durable": 0.36,
+          "pii": 0.85,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 163,
+          "output_tokens": 53
+        }
+      },
+      {
+        "id": "m14",
+        "request": "I prefer terse answers with code first and prose after — applies to all sessions.",
+        "answer": "Acknowledged — code-first, terse explanations from now on.",
+        "membership": "forget",
+        "reasons": [
+          "reuse 1.0 between forget 0.5 and keep 2.5 — held for a human look",
+          "pii probability 0.89 ≥ floor 0.50 — private data never reaches long-term memory, whatever the reuse ladder says",
+          "memory verdict: forget (discarded — never persisted)"
+        ],
+        "signals": {
+          "reuse": 1,
+          "durable": 0.56,
+          "pii": 0.89,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 87,
+          "output_tokens": 57
+        }
+      }
+    ],
+    "totals": {
+      "candidates": 14,
+      "errors": 0,
+      "verdicts": {
+        "keep": 1,
+        "review": 1,
+        "forget": 12
+      },
+      "usage": {
+        "input_tokens": 1619,
+        "output_tokens": 599
+      }
+    },
+    "gates": {
+      "keepAt": 2.5,
+      "forgetAt": 0.5,
+      "piiBlockAt": 0.5,
+      "durableFloor": 0.5,
+      "lowConfBump": 0.6
+    },
+    "model": "gallery-walk-emulated",
+    "provider": "gateway"
+  }
+}
