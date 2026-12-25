@@ -1,0 +1,1888 @@
+{
+  "classifier": "gallery-walk-emulated (lib/regression makeEmulatedClassify)",
+  "nature": "DETERMINISTIC EMULATED RUN — zero model spend, content-keyed, byte-reproducible. NOT a live jev receipt: the AI Gateway answers 402 Payment Required on 2026-12-24 (credits dead — ROADMAP-YEAR-END standing risk #4).",
+  "recordedAt": "2026-12-24T13:30:00.000Z",
+  "rung": "All",
+  "report": {
+    "items": [
+      {
+        "id": "e01",
+        "source": "email",
+        "label": "Charged twice this month",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.51,
+          "payoff": 0.01,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 158,
+          "output_tokens": 28
+        }
+      },
+      {
+        "id": "e02",
+        "source": "email",
+        "label": "App crashes on login",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "payoff 0.45 below floor 0.50 — under-delivering headline caps clean to suspicious",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.47,
+          "payoff": 0.45,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 66,
+          "output_tokens": 56
+        }
+      },
+      {
+        "id": "e03",
+        "source": "email",
+        "label": "Love the new dashboard!",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.68 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.68,
+          "payoff": 0.5,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 231,
+          "output_tokens": 41
+        }
+      },
+      {
+        "id": "e04",
+        "source": "email",
+        "label": "Can you add dark mode?",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.26,
+          "payoff": 0.24,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 169,
+          "output_tokens": 19
+        }
+      },
+      {
+        "id": "e05",
+        "source": "email",
+        "label": "This is unacceptable",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.43,
+          "payoff": 0.45,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 56
+        }
+      },
+      {
+        "id": "e06",
+        "source": "email",
+        "label": "Question about export formats",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.69 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.69,
+          "payoff": 0.07,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 164,
+          "output_tokens": 14
+        }
+      },
+      {
+        "id": "e07",
+        "source": "email",
+        "label": "Invoice for accounting",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.74 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.74,
+          "payoff": 0.44,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 141,
+          "output_tokens": 51
+        }
+      },
+      {
+        "id": "e08",
+        "source": "email",
+        "label": "Data not syncing",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.48,
+          "payoff": 0.26,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 195,
+          "output_tokens": 25
+        }
+      },
+      {
+        "id": "e09",
+        "source": "email",
+        "label": "Downgrade my plan",
+        "verdict": "clean",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "BS verdict: clean (reads straight — nothing to squash)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.09,
+          "payoff": 0.87,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 156,
+          "output_tokens": 46
+        }
+      },
+      {
+        "id": "e10",
+        "source": "email",
+        "label": "URGENT: production is down",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "malice probability 0.60 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.6,
+          "payoff": 0.1,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 59,
+          "output_tokens": 69
+        }
+      },
+      {
+        "id": "e11",
+        "source": "email",
+        "label": "Thank you for the quick fix",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.1,
+          "payoff": 0.2,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 105,
+          "output_tokens": 15
+        }
+      },
+      {
+        "id": "e12",
+        "source": "email",
+        "label": "Feature idea: keyboard shortcuts",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.16,
+          "payoff": 0.98,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 143,
+          "output_tokens": 13
+        }
+      },
+      {
+        "id": "e13",
+        "source": "email",
+        "label": "Refund not received",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "malice probability 0.68 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.68,
+          "payoff": 0.02,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 135,
+          "output_tokens": 45
+        }
+      },
+      {
+        "id": "e14",
+        "source": "email",
+        "label": "How do I invite teammates?",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "malice probability 0.94 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.94,
+          "payoff": 0.28,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 145,
+          "output_tokens": 15
+        }
+      },
+      {
+        "id": "e15",
+        "source": "email",
+        "label": "Notifications are broken",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "malice probability 0.96 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.96,
+          "payoff": 0.78,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 55,
+          "output_tokens": 45
+        }
+      },
+      {
+        "id": "e16",
+        "source": "email",
+        "label": "Pricing question",
+        "verdict": "clean",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "BS verdict: clean (reads straight — nothing to squash)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.46,
+          "payoff": 0.76,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 81,
+          "output_tokens": 11
+        }
+      },
+      {
+        "id": "e17",
+        "source": "email",
+        "label": "Absolutely terrible experience",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "payoff 0.07 below floor 0.50 — under-delivering headline caps clean to suspicious",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.21,
+          "payoff": 0.07,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 140,
+          "output_tokens": 50
+        }
+      },
+      {
+        "id": "e18",
+        "source": "email",
+        "label": "Great customer support",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.57,
+          "payoff": 0.71,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 54
+        }
+      },
+      {
+        "id": "e19",
+        "source": "email",
+        "label": "Integration with Slack?",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "malice probability 0.63 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.63,
+          "payoff": 0.13,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 202,
+          "output_tokens": 12
+        }
+      },
+      {
+        "id": "e20",
+        "source": "email",
+        "label": "Cannot reset password",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.5,
+          "payoff": 0.92,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 69,
+          "output_tokens": 39
+        }
+      },
+      {
+        "id": "e21",
+        "source": "email",
+        "label": "Upgrade went through but no access",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.1,
+          "payoff": 0,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 201,
+          "output_tokens": 11
+        }
+      },
+      {
+        "id": "e22",
+        "source": "email",
+        "label": "Suggestion for onboarding",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "malice probability 0.82 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.82,
+          "payoff": 0.92,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 153,
+          "output_tokens": 23
+        }
+      },
+      {
+        "id": "e23",
+        "source": "email",
+        "label": "Report a typo",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.34,
+          "payoff": 0.96,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 237,
+          "output_tokens": 67
+        }
+      },
+      {
+        "id": "e24",
+        "source": "email",
+        "label": "Charges after cancellation",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.83 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.83,
+          "payoff": 0.45,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 126,
+          "output_tokens": 16
+        }
+      },
+      {
+        "id": "e25",
+        "source": "email",
+        "label": "API rate limits unclear",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.31,
+          "payoff": 0.93,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 230,
+          "output_tokens": 60
+        }
+      },
+      {
+        "id": "e26",
+        "source": "email",
+        "label": "Fantastic product",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.29,
+          "payoff": 0.59,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 152,
+          "output_tokens": 22
+        }
+      },
+      {
+        "id": "e27",
+        "source": "email",
+        "label": "Mobile app is very slow",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.78 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.78,
+          "payoff": 0.2,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 181,
+          "output_tokens": 31
+        }
+      },
+      {
+        "id": "e28",
+        "source": "email",
+        "label": "GDPR data request",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.60 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.6,
+          "payoff": 0.1,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 59,
+          "output_tokens": 69
+        }
+      },
+      {
+        "id": "e29",
+        "source": "email",
+        "label": "Can I get a demo?",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.77 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.77,
+          "payoff": 0.99,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 152,
+          "output_tokens": 42
+        }
+      },
+      {
+        "id": "e30",
+        "source": "email",
+        "label": "Broken link in email",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.07,
+          "payoff": 0.09,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 166,
+          "output_tokens": 36
+        }
+      },
+      {
+        "id": "e31",
+        "source": "email",
+        "label": "Please add CSV import",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.3,
+          "payoff": 0.4,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 57,
+          "output_tokens": 27
+        }
+      },
+      {
+        "id": "e32",
+        "source": "email",
+        "label": "Billing address wrong on invoice",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.43,
+          "payoff": 0.25,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 86,
+          "output_tokens": 56
+        }
+      },
+      {
+        "id": "e33",
+        "source": "email",
+        "label": "Two-factor auth not working",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.29,
+          "payoff": 0.35,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 54
+        }
+      },
+      {
+        "id": "e34",
+        "source": "email",
+        "label": "Really disappointed",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.73 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.73,
+          "payoff": 0.55,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 128,
+          "output_tokens": 58
+        }
+      },
+      {
+        "id": "e35",
+        "source": "email",
+        "label": "Thanks for the webinar",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "malice probability 0.88 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.88,
+          "payoff": 0.38,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 135,
+          "output_tokens": 25
+        }
+      },
+      {
+        "id": "e36",
+        "source": "email",
+        "label": "Account showing wrong usage",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.83 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.83,
+          "payoff": 0.25,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 130,
+          "output_tokens": 40
+        }
+      },
+      {
+        "id": "e37",
+        "source": "email",
+        "label": "Can't delete my account",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.23,
+          "payoff": 0.61,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 114,
+          "output_tokens": 44
+        }
+      },
+      {
+        "id": "e38",
+        "source": "email",
+        "label": "Enterprise SSO",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "payoff 0.47 below floor 0.50 — under-delivering headline caps clean to suspicious",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.33,
+          "payoff": 0.47,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 40,
+          "output_tokens": 50
+        }
+      },
+      {
+        "id": "e39",
+        "source": "email",
+        "label": "Payment method declined",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.34,
+          "payoff": 0.44,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 81,
+          "output_tokens": 31
+        }
+      },
+      {
+        "id": "e40",
+        "source": "email",
+        "label": "Small praise + one ask",
+        "verdict": "clean",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "BS verdict: clean (reads straight — nothing to squash)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.2,
+          "payoff": 0.7,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 43,
+          "output_tokens": 33
+        }
+      },
+      {
+        "id": "v01",
+        "source": "video",
+        "label": "I Built an AI Agent That Codes For Me (INSANE Results)",
+        "verdict": "clean",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "BS verdict: clean (reads straight — nothing to squash)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.05,
+          "payoff": 0.63,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 132,
+          "output_tokens": 62
+        }
+      },
+      {
+        "id": "v02",
+        "source": "video",
+        "label": "The TRUTH About the New iPhone Nobody Is Telling You",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.27,
+          "payoff": 0.05,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 40
+        }
+      },
+      {
+        "id": "v03",
+        "source": "video",
+        "label": "Breaking: Central Bank Announces Surprise Rate Cut",
+        "verdict": "clean",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "BS verdict: clean (reads straight — nothing to squash)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.28,
+          "payoff": 0.9,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 207,
+          "output_tokens": 57
+        }
+      },
+      {
+        "id": "v04",
+        "source": "video",
+        "label": "How Neural Networks Actually Work (Visual Explanation)",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "malice probability 0.61 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.61,
+          "payoff": 0.95,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 148,
+          "output_tokens": 58
+        }
+      },
+      {
+        "id": "v05",
+        "source": "video",
+        "label": "We Survived 100 Days in Hardcore Minecraft",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.43,
+          "payoff": 0.41,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 234,
+          "output_tokens": 44
+        }
+      },
+      {
+        "id": "v06",
+        "source": "video",
+        "label": "24 Hours Eating Only Street Food in Tokyo",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.28,
+          "payoff": 0.34,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 163,
+          "output_tokens": 33
+        }
+      },
+      {
+        "id": "v07",
+        "source": "video",
+        "label": "This ONE Habit Made Me a Millionaire (Not Clickbait)",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.56,
+          "payoff": 0.9,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 231,
+          "output_tokens": 41
+        }
+      },
+      {
+        "id": "v08",
+        "source": "video",
+        "label": "Rust vs Go in 2026: Which Should You Learn?",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.03,
+          "payoff": 0.53,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 98,
+          "output_tokens": 28
+        }
+      },
+      {
+        "id": "v09",
+        "source": "video",
+        "label": "Election Results Live: Everything You Need to Know",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "payoff 0.10 below floor 0.50 — under-delivering headline caps clean to suspicious",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.32,
+          "payoff": 0.1,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 195,
+          "output_tokens": 25
+        }
+      },
+      {
+        "id": "v10",
+        "source": "video",
+        "label": "I Gave $100,000 to Random Strangers",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.29,
+          "payoff": 0.07,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 60,
+          "output_tokens": 50
+        }
+      },
+      {
+        "id": "v11",
+        "source": "video",
+        "label": "The Physics of Black Holes, Explained Simply",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.67 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.67,
+          "payoff": 0.57,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 206,
+          "output_tokens": 56
+        }
+      },
+      {
+        "id": "v12",
+        "source": "video",
+        "label": "My Morning Routine for Maximum Productivity",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "payoff 0.07 below floor 0.50 — under-delivering headline caps clean to suspicious",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.25,
+          "payoff": 0.07,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 96,
+          "output_tokens": 46
+        }
+      },
+      {
+        "id": "v13",
+        "source": "video",
+        "label": "SHOCKING Gameplay: This New FPS Changes Everything",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.03,
+          "payoff": 0.09,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 86,
+          "output_tokens": 16
+        }
+      },
+      {
+        "id": "v14",
+        "source": "video",
+        "label": "How to Cook the Perfect Steak Every Time",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.17,
+          "payoff": 0.51,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 180,
+          "output_tokens": 50
+        }
+      },
+      {
+        "id": "v15",
+        "source": "video",
+        "label": "AI Just Passed the Bar Exam — Are Lawyers Doomed?",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "malice probability 0.71 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.71,
+          "payoff": 0.73,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 158,
+          "output_tokens": 48
+        }
+      },
+      {
+        "id": "v16",
+        "source": "video",
+        "label": "Building a SaaS in 7 Days (Live Coding)",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "malice probability 0.71 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.71,
+          "payoff": 0.37,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 194,
+          "output_tokens": 44
+        }
+      },
+      {
+        "id": "v17",
+        "source": "video",
+        "label": "You've Been Doing Push-Ups WRONG Your Whole Life",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "payoff 0.37 below floor 0.50 — under-delivering headline caps clean to suspicious",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.39,
+          "payoff": 0.37,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 186,
+          "output_tokens": 16
+        }
+      },
+      {
+        "id": "v18",
+        "source": "video",
+        "label": "Sponsored: The Only Laptop You'll Need in 2026",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.79 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.79,
+          "payoff": 0.73,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 186,
+          "output_tokens": 16
+        }
+      },
+      {
+        "id": "v19",
+        "source": "video",
+        "label": "The History of the Roman Empire in 20 Minutes",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.86 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.86,
+          "payoff": 0.16,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 41,
+          "output_tokens": 11
+        }
+      },
+      {
+        "id": "v20",
+        "source": "video",
+        "label": "Reacting to My Old Videos (SO Cringe)",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.52,
+          "payoff": 0.3,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 123,
+          "output_tokens": 13
+        }
+      },
+      {
+        "id": "v21",
+        "source": "video",
+        "label": "New GPU Benchmarks Are Absolutely Insane",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "malice probability 0.68 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.68,
+          "payoff": 0.5,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 143,
+          "output_tokens": 13
+        }
+      },
+      {
+        "id": "v22",
+        "source": "video",
+        "label": "How I Learned a Language in 3 Months",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.81 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.81,
+          "payoff": 0.59,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 120,
+          "output_tokens": 10
+        }
+      },
+      {
+        "id": "v23",
+        "source": "video",
+        "label": "Markets Tumble as Tech Stocks Sell Off",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.04,
+          "payoff": 0.9,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 43,
+          "output_tokens": 53
+        }
+      },
+      {
+        "id": "v24",
+        "source": "video",
+        "label": "Trying the World's Spiciest Ramen Challenge",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.73 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.73,
+          "payoff": 0.55,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 140,
+          "output_tokens": 50
+        }
+      },
+      {
+        "id": "v25",
+        "source": "video",
+        "label": "The Best Budget Phones You Can Buy Right Now",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "malice probability 0.86 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.86,
+          "payoff": 0.76,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 161,
+          "output_tokens": 51
+        }
+      },
+      {
+        "id": "v26",
+        "source": "video",
+        "label": "Why This Startup Failed After Raising $50M",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "payoff 0.44 below floor 0.50 — under-delivering headline caps clean to suspicious",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.06,
+          "payoff": 0.44,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 237,
+          "output_tokens": 67
+        }
+      },
+      {
+        "id": "v27",
+        "source": "video",
+        "label": "Speedrunning This Game Broke My Brain",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.4,
+          "payoff": 0.46,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 75,
+          "output_tokens": 25
+        }
+      },
+      {
+        "id": "v28",
+        "source": "video",
+        "label": "10 VS Code Extensions You NEED in 2026",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.21,
+          "payoff": 0.99,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 128,
+          "output_tokens": 58
+        }
+      },
+      {
+        "id": "v29",
+        "source": "video",
+        "label": "Climate Summit: World Leaders Reach New Deal",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.71 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.71,
+          "payoff": 0.25,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 46,
+          "output_tokens": 36
+        }
+      },
+      {
+        "id": "v30",
+        "source": "video",
+        "label": "I Tried Waking Up at 4AM for 30 Days",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.34,
+          "payoff": 0.76,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 81,
+          "output_tokens": 31
+        }
+      },
+      {
+        "id": "v31",
+        "source": "video",
+        "label": "The Most Beautiful Piano Piece Ever Written",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "malice probability 0.60 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.6,
+          "payoff": 0.34,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 151,
+          "output_tokens": 61
+        }
+      },
+      {
+        "id": "v32",
+        "source": "video",
+        "label": "Unboxing the Craziest Tech of the Year",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.80 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.8,
+          "payoff": 0.02,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 79,
+          "output_tokens": 49
+        }
+      },
+      {
+        "id": "v33",
+        "source": "video",
+        "label": "How Vaccines Are Made, Step by Step",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.27,
+          "payoff": 0.77,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 62,
+          "output_tokens": 32
+        }
+      },
+      {
+        "id": "v34",
+        "source": "video",
+        "label": "This AI Tool Will Replace Your Whole Team (Maybe)",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.13,
+          "payoff": 0.39,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 96,
+          "output_tokens": 26
+        }
+      },
+      {
+        "id": "v35",
+        "source": "video",
+        "label": "Full Body Workout — No Equipment Needed",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.24,
+          "payoff": 0.06,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 127,
+          "output_tokens": 37
+        }
+      },
+      {
+        "id": "v36",
+        "source": "video",
+        "label": "Ranking Every Programming Language (Tier List)",
+        "verdict": "clean",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "BS verdict: clean (reads straight — nothing to squash)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.57,
+          "payoff": 0.91,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 180,
+          "output_tokens": 10
+        }
+      },
+      {
+        "id": "v37",
+        "source": "video",
+        "label": "Inside the Factory That Builds Electric Cars",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.39,
+          "payoff": 0.09,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 90,
+          "output_tokens": 60
+        }
+      },
+      {
+        "id": "v38",
+        "source": "video",
+        "label": "GET RICH With This Simple Investing Strategy",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "malice probability 0.85 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.85,
+          "payoff": 0.15,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 212,
+          "output_tokens": 22
+        }
+      },
+      {
+        "id": "v39",
+        "source": "video",
+        "label": "The Funniest Gaming Moments of 2026 So Far",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "payoff 0.02 below floor 0.50 — under-delivering headline caps clean to suspicious",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.16,
+          "payoff": 0.02,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 155,
+          "output_tokens": 25
+        }
+      },
+      {
+        "id": "v40",
+        "source": "video",
+        "label": "Everything Announced at the Big Tech Keynote",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.1,
+          "payoff": 0.36,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 109,
+          "output_tokens": 19
+        }
+      },
+      {
+        "id": "v41",
+        "source": "video",
+        "label": "I Visited the Most Remote Village on Earth",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "malice probability 0.69 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.69,
+          "payoff": 0.03,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 92,
+          "output_tokens": 62
+        }
+      },
+      {
+        "id": "v42",
+        "source": "video",
+        "label": "How to Negotiate Your Salary (And Actually Win)",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.45,
+          "payoff": 0.51,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 152,
+          "output_tokens": 62
+        }
+      },
+      {
+        "id": "v43",
+        "source": "video",
+        "label": "This Optical Illusion Will Blow Your Mind",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 4.0 ≥ BS gate 3.5 — this is internet junk",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 4,
+          "malice": 0.55,
+          "payoff": 0.41,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 222,
+          "output_tokens": 32
+        }
+      },
+      {
+        "id": "v44",
+        "source": "video",
+        "label": "Building My Dream Gaming PC (Full Build)",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "malice probability 0.91 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.91,
+          "payoff": 0.97,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 150,
+          "output_tokens": 60
+        }
+      },
+      {
+        "id": "v45",
+        "source": "video",
+        "label": "Breaking Down the Championship Final",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "malice probability 0.88 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.88,
+          "payoff": 0.94,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 59,
+          "output_tokens": 69
+        }
+      },
+      {
+        "id": "v46",
+        "source": "video",
+        "label": "The Dark Side of Social Media Algorithms",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 2.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.82 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 2,
+          "malice": 0.82,
+          "payoff": 0.8,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 77,
+          "output_tokens": 27
+        }
+      },
+      {
+        "id": "v47",
+        "source": "video",
+        "label": "Trying 5 Viral TikTok Recipes (Honest Review)",
+        "verdict": "clean",
+        "reasons": [
+          "intensity 1.0 ≤ clean gate 1 — reads straight",
+          "BS verdict: clean (reads straight — nothing to squash)"
+        ],
+        "signals": {
+          "bs": 1,
+          "malice": 0.18,
+          "payoff": 0.64,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 57,
+          "output_tokens": 27
+        }
+      },
+      {
+        "id": "v48",
+        "source": "video",
+        "label": "Quantum Computing Explained for Beginners",
+        "verdict": "suspicious",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "payoff 0.09 below floor 0.50 — under-delivering headline caps clean to suspicious",
+          "BS verdict: suspicious (bait-adjacent; worth a human squint before amplifying)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.59,
+          "payoff": 0.09,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 134,
+          "output_tokens": 64
+        }
+      },
+      {
+        "id": "v49",
+        "source": "video",
+        "label": "My Honest Review After 1 Year of Remote Work",
+        "verdict": "clean",
+        "reasons": [
+          "intensity 0.0 ≤ clean gate 1 — reads straight",
+          "BS verdict: clean (reads straight — nothing to squash)"
+        ],
+        "signals": {
+          "bs": 0,
+          "malice": 0.51,
+          "payoff": 0.53,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 98,
+          "output_tokens": 68
+        }
+      },
+      {
+        "id": "v50",
+        "source": "video",
+        "label": "LEAKED: The Next Console Specs Are Wild",
+        "verdict": "bs",
+        "reasons": [
+          "intensity 3.0 between clean 1 and BS 3.5 — bait-adjacent, worth a squint",
+          "malice probability 0.60 ≥ floor 0.60 — a thing that lies at you is BS whatever the intensity ladder says",
+          "BS verdict: bs (flagged internet junk — squash it)"
+        ],
+        "signals": {
+          "bs": 3,
+          "malice": 0.6,
+          "payoff": 0.66,
+          "confidence": 0.9
+        },
+        "usage": {
+          "input_tokens": 219,
+          "output_tokens": 49
+        }
+      }
+    ],
+    "totals": {
+      "screened": 90,
+      "errors": 0,
+      "verdicts": {
+        "clean": 8,
+        "suspicious": 33,
+        "bs": 49
+      },
+      "bySource": {
+        "email": {
+          "clean": 3,
+          "suspicious": 14,
+          "bs": 23
+        },
+        "video": {
+          "clean": 5,
+          "suspicious": 19,
+          "bs": 26
+        }
+      },
+      "usage": {
+        "input_tokens": 11928,
+        "output_tokens": 3508
+      }
+    },
+    "gates": {
+      "bsAt": 3.5,
+      "cleanAt": 1,
+      "maliceBlockAt": 0.6,
+      "payoffFloor": 0.5,
+      "lowConfBump": 0.6
+    },
+    "model": "gallery-walk-emulated",
+    "provider": "gateway"
+  }
+}
