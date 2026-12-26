@@ -202,10 +202,23 @@ keys sourced from `~/secrets/*.env` — never in git.
 - [docs/COMMIT-TRAIN-DECEMBER.md](docs/COMMIT-TRAIN-DECEMBER.md) — the armed all-TODO snapshot.
 - [docs/ROADMAP-YEAR-END.md](docs/ROADMAP-YEAR-END.md) / [docs/ROADMAP-V2.md](docs/ROADMAP-V2.md)
   / [docs/ROADMAP.md](docs/ROADMAP.md) — the calendars the train burns.
-- [docs/CASE-STUDIES/](docs/CASE-STUDIES/) — five studies: dispatcher, router, guardrails, memory
-  curator, BS detector — real prose with every number pinned to receipts on disk (live jev runs
-  where credits allowed, deterministic emulated walks where they didn't; the docs say which),
-  digits and all.
+- [docs/CASE-STUDIES/](docs/CASE-STUDIES/) — five studies: dispatcher
+  ([01-tool-call-dispatcher.md](docs/CASE-STUDIES/01-tool-call-dispatcher.md)), router
+  ([02-model-router.md](docs/CASE-STUDIES/02-model-router.md)), guardrails
+  ([03-guardrails.md](docs/CASE-STUDIES/03-guardrails.md)), memory curator
+  ([04-memory-curator.md](docs/CASE-STUDIES/04-memory-curator.md)), BS detector
+  ([05-bs-detector.md](docs/CASE-STUDIES/05-bs-detector.md)) — real prose with every number
+  pinned to receipts on disk (live jev runs where credits allowed, deterministic emulated
+  walks where they didn't; the docs say which), digits and all.
+- [docs/PERF-1211.md](docs/PERF-1211.md) — the perf pass: latency percentiles, the
+  honesty rule of the classify cache (only deterministic emulation caches), bundle-size
+  bands — every claim executed by `lib/__tests__/perf.test.ts`.
+- [docs/SECURITY-1212.md](docs/SECURITY-1212.md) — key handling canary-proven, CSP on
+  :8094, the dep-audit findings deferred WITH exploit-path verdicts and re-open triggers,
+  pinned by `lib/__tests__/security.test.ts`.
+- [docs/SPIKES/box-questions.md](docs/SPIKES/box-questions.md) — the C-1210 spike: images
+  as an intake floor, danger-zone as a routing header; findings decide whether a surface
+  is ever armed (`lib/__tests__/boxq.test.ts`).
 - [docs/RETRO-NOVEMBER.md](docs/RETRO-NOVEMBER.md) — 51 visible commits, 36→719 tests,
   honest about the five dark days.
 - [docs/YEAR-JOURNAL-2026.md](docs/YEAR-JOURNAL-2026.md) — the year as the train saw it: lit and
