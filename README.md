@@ -124,8 +124,12 @@ browser ──POST──▶ /api/<lane>[-batch]        (zod refuses junk at the 
 
 ## Gallery
 
-From the live hub (v0.2.0 train — 20 lanes captured 2026-12-12, `/analytics` shot
-2026-12-20 with its slice SHIPPED 2026-12-21), one shot per surface — regenerate with
+From the live hub (v0.2.0 train), one shot per surface — home and the three
+store-restored surfaces (calibration, cost, analytics) were re-earned 2026-12-26 off the
+day's rebuild with zero spend; the other 18 live rung-5 shots date to 2026-12-12, with
+`/analytics` shot 2026-12-20 with its slice SHIPPED 2026-12-21, because the AI Gateway
+has answered 402 to every live probe since 2026-12-24 (standing risk #4, re-probed on
+2026-12-26) and no mocked data ever enters the gallery. Regenerate with
 `npm run screenshots` against a running server:
 
 | | |
