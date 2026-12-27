@@ -227,6 +227,10 @@ keys sourced from `~/secrets/*.env` — never in git.
   honest about the five dark days.
 - [docs/YEAR-JOURNAL-2026.md](docs/YEAR-JOURNAL-2026.md) — the year as the train saw it: lit and
   dark days re-derived from `git log`, numbers pinned as floors by `lib/__tests__/year-journal.test.ts`.
+- [docs/BEST-OF-2026.md](docs/BEST-OF-2026.md) — the year curated from existing evidence: five shots,
+  five receipts (LIVE/EMULATED labels checked against the filenames), the eight laws each with its
+  best demonstration, and the dark days re-derived from `git log` — every claim pinned by
+  `lib/__tests__/best-of.test.ts`, zero spend, no new pixels.
 - [docs/DEMO-WALKTHROUGH.md](docs/DEMO-WALKTHROUGH.md) — the demo film: a real screen
   capture of the live hub with a machine-readable chapter track (`screenshots/demo/`),
   narration pinned to the recording's actual timestamps, zero mocked data in the film.
