@@ -220,6 +220,11 @@ keys sourced from `~/secrets/*.env` — never in git.
 - [docs/SECURITY-1212.md](docs/SECURITY-1212.md) — key handling canary-proven, CSP on
   :8094, the dep-audit findings deferred WITH exploit-path verdicts and re-open triggers,
   pinned by `lib/__tests__/security.test.ts`.
+- [docs/OPS-UPTIME-1228.md](docs/OPS-UPTIME-1228.md) — the year-end uptime + deploy audit
+  (C-1228): all three lanes probed (6 of 6 up), CSP and head-on-remote verified live, the
+  gateway 402 wall re-probed, and the December dark days re-derived from `origin/main` —
+  every digit re-read from `docs/OPS/receipts/` by `lib/__tests__/uptime.test.ts`,
+  zero spend by construction.
 - [docs/SPIKES/box-questions.md](docs/SPIKES/box-questions.md) — the C-1210 spike: images
   as an intake floor, danger-zone as a routing header; findings decide whether a surface
   is ever armed (`lib/__tests__/boxq.test.ts`).

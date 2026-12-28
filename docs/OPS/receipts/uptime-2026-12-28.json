@@ -1,0 +1,126 @@
+{
+  "id": "uptime-2026-12-28",
+  "collectedAt": "2026-12-28T13:35:24.516Z",
+  "window": {
+    "from": "12-01",
+    "to": "12-27"
+  },
+  "probes": [
+    {
+      "lane": "C",
+      "label": "C home",
+      "target": "http://127.0.0.1:8094/",
+      "status": 200,
+      "latencyMs": 63
+    },
+    {
+      "lane": "C",
+      "label": "C /bs",
+      "target": "http://127.0.0.1:8094/bs",
+      "status": 200,
+      "latencyMs": 24
+    },
+    {
+      "lane": "C",
+      "label": "C /analytics",
+      "target": "http://127.0.0.1:8094/analytics",
+      "status": 200,
+      "latencyMs": 8
+    },
+    {
+      "lane": "C",
+      "label": "C GET /api/analytics",
+      "target": "http://127.0.0.1:8094/api/analytics",
+      "status": 200,
+      "latencyMs": 187
+    },
+    {
+      "lane": "T",
+      "label": "T root",
+      "target": "http://127.0.0.1:8090/",
+      "status": 200,
+      "latencyMs": 4
+    },
+    {
+      "lane": "S",
+      "label": "S root",
+      "target": "http://127.0.0.1:8091/",
+      "status": 200,
+      "latencyMs": 3
+    }
+  ],
+  "checks": [
+    {
+      "name": "head-on-remote",
+      "verdict": "pass",
+      "detail": "HEAD c0979da vs origin/main c0979da"
+    },
+    {
+      "name": "tmux-classifier",
+      "verdict": "pass",
+      "detail": "tmux ls: 8093, classifier, openos-r30site"
+    },
+    {
+      "name": "build-freshness",
+      "verdict": "warn",
+      "detail": ".next/BUILD_ID mtime 2026-12-27T13:45:13.089Z vs last build-relevant commit 2026-12-27T13:45:43.000Z — redeploy pending"
+    },
+    {
+      "name": "csp-on-served-root",
+      "verdict": "pass",
+      "detail": "CSP present (256 chars)"
+    },
+    {
+      "name": "gateway-budget",
+      "verdict": "warn",
+      "detail": "HTTP 402 {\"error\":{\"message\":\"API key budget exceeded. Current spend: $20.03, limit: $20.00. To keep sending requests, a team owner, member, or AI Gateway Budget Manager"
+    }
+  ],
+  "commitDates": [
+    "2026-09-23",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-06",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-08",
+    "2026-12-10",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-21",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27"
+  ]
+}
