@@ -134,7 +134,10 @@ describe("demo film artifact (C-1213)", () => {
       const m = c.note.match(/(run|snapshot) ([a-z]+-[0-9a-f-]{8,})/);
       expect(m, `${c.beat} note must carry the real id`).toBeTruthy();
       const prefix = m![2].split("-")[0];
-      expect(["skills", "hierarchy", "iprompter", "cost", "regression", "entities", "upload", "calibration"]).toContain(prefix);
+      // C-1229: the year-end film walks EVERY store-restorable surface, so
+      // the lane census gains analytics — the year's last new lane (C-1218).
+      // Additive only: no prefix ever removed.
+      expect(["skills", "hierarchy", "iprompter", "cost", "regression", "entities", "upload", "calibration", "analytics"]).toContain(prefix);
     }
   });
 
@@ -195,5 +198,94 @@ describe("narration doc is pinned to the artifact", () => {
     const dur = webmDurationMs(FILM);
     if (dur !== null) expect(dur / 1000).toBeGreaterThanOrEqual(last);
     else expect(last).toBeLessThan(300); // fallback floor if the EBML walk shrugs
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * C-1229 — year-end demo day: the walk is FULL, and FULL means PROVEN.
+ * The 12-15 film walked 4 restored lanes; the year-end hub has 7
+ * store-restorable surfaces (skills, hierarchy, iprompter, calibration,
+ * entities, analytics, cost). Every chapter id must exist IN THE LIVE
+ * STORE — receipts-before-prose taken one notch deeper than note text.
+ * ------------------------------------------------------------------ */
+describe("year-end full walkthrough (C-1229)", () => {
+  const track = () =>
+    JSON.parse(read(CHAPTERS)) as Array<{ beat: string; t: number; note: string }>;
+
+  it("the track names EVERY store-restorable surface — the walk is full", () => {
+    const beats = track().map((c) => c.beat);
+    for (const required of [
+      "skills-restored",
+      "hierarchy-restored",
+      "iprompter-restored",
+      "calibration-restored",
+      "entities-restored",
+      "analytics-restored",
+      "cost-ledger",
+    ]) {
+      expect(beats, `year-end film must walk ${required}`).toContain(required);
+    }
+    expect(beats.length, "full walk: beats beyond the 12-15 eight").toBeGreaterThanOrEqual(10);
+  });
+
+  it("every filmed receipt exists in the live SQLite store, lane-matched", async () => {
+    // node:sqlite rides the project's CJS require path (lib/sqlite's law: a
+    // static ESM import of the scheme gets stripped by Vite's resolver).
+    const { openResultsDb, closeResultsDb } = await import("@/lib/sqlite");
+    const db = openResultsDb(); // the live store: resultsDbPath() → data/results.db
+    try {
+      const stmt = db.prepare("SELECT lane FROM batch_runs WHERE run_id = ?");
+      const restorable = track().filter(
+        (c) => c.beat.endsWith("-restored") || c.beat === "cost-ledger",
+      );
+      expect(restorable.length).toBeGreaterThanOrEqual(7);
+      for (const c of restorable) {
+        const m = c.note.match(/(?:run|snapshot) ([a-z]+-[0-9a-f-]{8,})/);
+        expect(m, `${c.beat} names no id`).toBeTruthy();
+        const id = m![1];
+        const row = stmt.get(id) as { lane: string } | undefined;
+        expect(row, `chapter cites ${id} but the store has no such run`).toBeTruthy();
+        expect(row!.lane, `${id} rides lane ${row!.lane}, not the beat's`).toBe(
+          id.split("-")[0],
+        );
+      }
+    } finally {
+      closeResultsDb(db);
+    }
+  });
+
+  it("the home beat's surface count equals the actual gallery census", () => {
+    // the film claims N surfaces — the claim is checked against app/page.tsx,
+    // so a new lane cannot ship while the narration still names the old count.
+    const home = track().find((c) => c.beat === "home")!;
+    const m = home.note.match(/(\d+) surfaces/);
+    expect(m, "home beat must state a surface count").toBeTruthy();
+    const src = read("app/page.tsx");
+    const cards = (src.match(/^\s*href: "\/[a-z-]+",$/gm) ?? []).length;
+    expect(Number(m![1])).toBe(cards);
+    expect(cards, "the hub grew past the year-end census").toBeGreaterThanOrEqual(21);
+  });
+
+  it("the narration re-quotes the artifact's own ids — no stale receipts in prose", () => {
+    const md = read(DOC);
+    for (const c of track()) {
+      const m = c.note.match(/(?:run|snapshot) ([a-z]+-[0-9a-f-]{8,})/);
+      if (!m) continue;
+      expect(md, `doc no longer cites ${m[1]} filmed at ${c.beat}`).toContain(m[1]);
+    }
+  });
+
+  it("the capture script walks the full restored census (literals, not hopes)", () => {
+    const src = read(SCRIPT);
+    for (const route of [
+      'await restoredBeat("/skills"',
+      'await restoredBeat("/hierarchy"',
+      'await restoredBeat("/iprompter"',
+      'await restoredBeat("/calibration"',
+      'await restoredBeat("/entities"',
+      'await restoredBeat("/analytics"',
+    ]) {
+      expect(src, `script stopped walking ${route}`).toContain(route);
+    }
   });
 });

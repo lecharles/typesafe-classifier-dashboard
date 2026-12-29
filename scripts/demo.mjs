@@ -21,6 +21,12 @@
 // (this script never builds or starts anything itself — the production
 //  build must already be running; output: screenshots/demo/demo-current.webm
 //  + screenshots/demo/chapters.json)
+//
+// C-1229 (year-end demo day): the walk is FULL — every store-restorable
+// surface rides the film (skills, hierarchy, iprompter, calibration,
+// entities, analytics, cost), so the artifact matches the current hub,
+// 21 surfaces, zero replay spend. The prior film (C-1213, 12-15) walked
+// skills/hierarchy/iprompter/cost only and predated /analytics entirely.
 
 import { chromium } from "playwright";
 import { mkdirSync, renameSync, writeFileSync, rmSync } from "node:fs";
@@ -134,6 +140,15 @@ await restoredBeat("/hierarchy", "hierarchy-restored");
 
 // ---- 5. IPROMPTER — the newest surface, tick-off boards -----------------
 await restoredBeat("/iprompter", "iprompter-restored");
+
+// ---- 5b. CALIBRATION — agreement-as-correctness, same restore law -------
+await restoredBeat("/calibration", "calibration-restored");
+
+// ---- 5c. ENTITIES — the destructive lane, replayed off paid evidence ----
+await restoredBeat("/entities", "entities-restored");
+
+// ---- 5d. ANALYTICS — the year's last new lane, store rollup on load -----
+await restoredBeat("/analytics", "analytics-restored");
 
 // ---- 6. COST — the money ledger over the same store ---------------------
 await goto("/cost");
