@@ -238,7 +238,9 @@ keys sourced from `~/secrets/*.env` — never in git.
   `lib/__tests__/best-of.test.ts`, zero spend, no new pixels.
 - [docs/DEMO-WALKTHROUGH.md](docs/DEMO-WALKTHROUGH.md) — the demo film: a real screen
   capture of the live hub with a machine-readable chapter track (`screenshots/demo/`),
-  narration pinned to the recording's actual timestamps, zero mocked data in the film.
+  narration pinned to the recording's actual timestamps, zero mocked data in the film;
+  re-recorded 12-29 (C-1229) as the FULL year-end walk — all seven store-restorable
+  surfaces, 21 surfaces, every filmed receipt lane-matched against the live SQLite store.
 - `/landing` (`app/landing/page.tsx`) — the public landing page (C-1217): the front door
   for a first-time visitor — what the hub is, every lane it ships, the eight laws. Fully
   static, zero client JS, zero API calls; `lib/landing.ts` is its data and
