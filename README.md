@@ -236,6 +236,11 @@ keys sourced from `~/secrets/*.env` — never in git.
   five receipts (LIVE/EMULATED labels checked against the filenames), the eight laws each with its
   best demonstration, and the dark days re-derived from `git log` — every claim pinned by
   `lib/__tests__/best-of.test.ts`, zero spend, no new pixels.
+- [docs/RETRO-2026.md](docs/RETRO-2026.md) — the year-end retro (C-1230): the ledger restated as
+  history — 117 visible commits through the 12-29 build, 36→719→1,614 tests, 28 SHIPPED + 1 honest
+  BLOCKED December row with hashes diffed against the ledger, twelve dark days named from
+  `git log origin/main`, and the 402 wall quoted from its receipt — every digit re-derived by
+  `lib/__tests__/retro-2026.test.ts`, zero spend.
 - [docs/DEMO-WALKTHROUGH.md](docs/DEMO-WALKTHROUGH.md) — the demo film: a real screen
   capture of the live hub with a machine-readable chapter track (`screenshots/demo/`),
   narration pinned to the recording's actual timestamps, zero mocked data in the film;
