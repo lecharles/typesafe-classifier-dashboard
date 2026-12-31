@@ -241,6 +241,12 @@ keys sourced from `~/secrets/*.env` — never in git.
   BLOCKED December row with hashes diffed against the ledger, twelve dark days named from
   `git log origin/main`, and the 402 wall quoted from its receipt — every digit re-derived by
   `lib/__tests__/retro-2026.test.ts`, zero spend.
+- [docs/ROADMAP-2027.md](docs/ROADMAP-2027.md) — the January train draft (C-1231): the year-end
+  calendar's column C ends 12-31, so this map arms 31 dated rows, every one citing a registry
+  source whose anchor is re-read VERBATIM from ROADMAP-V2 / the retro's carry-rules / the
+  standing risks / the open debts by `lib/__tests__/roadmap-2027.test.ts`; the day-59 streak
+  census is re-derived from `git log origin/main`, and the blocked screenshot row (C-1226) rides
+  with its 402 wall quoted from the receipt — all TODO, nothing pre-lit, zero spend.
 - [docs/DEMO-WALKTHROUGH.md](docs/DEMO-WALKTHROUGH.md) — the demo film: a real screen
   capture of the live hub with a machine-readable chapter track (`screenshots/demo/`),
   narration pinned to the recording's actual timestamps, zero mocked data in the film;
