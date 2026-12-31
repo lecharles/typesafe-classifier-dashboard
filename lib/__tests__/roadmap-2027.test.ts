@@ -189,7 +189,8 @@ describe("the day-59 streak — arithmetic and census re-derived, never remember
 
   it("the December ledger's shape is quoted honestly: 29 SHIPPED + 1 BLOCKED through 12-30", () => {
     const ledger = readFileSync("docs/COMMIT-TRAIN-C.md", "utf8");
-    const dec = [...ledger.matchAll(/^\| (C-12\d{2}) \|.*\| (SHIPPED|BLOCKED) \| ([0-9a-f]{7,}) \| (2026-12-\d{2}) \|$/gm)];
+    const dec = [...ledger.matchAll(/^\| (C-12\d{2}) \|.*\| (SHIPPED|BLOCKED) \| ([0-9a-f]{7,}) \| (2026-12-\d{2}) \|$/gm)]
+      .filter((r) => r[4] <= "2026-12-30"); // the doc's claim is scoped "through 12-30"
     const shipped = dec.filter((r) => r[2] === "SHIPPED").length;
     const blocked = dec.filter((r) => r[2] === "BLOCKED").length;
     expect(shipped).toBe(29);
