@@ -204,6 +204,12 @@ keys sourced from `~/secrets/*.env` — never in git.
 - [docs/COMMIT-TRAIN-C.md](docs/COMMIT-TRAIN-C.md) — the daily ledger (this lane's release
   note of record: every row SHIPPED with a pushed hash). December extension in the same file.
 - [docs/COMMIT-TRAIN-DECEMBER.md](docs/COMMIT-TRAIN-DECEMBER.md) — the armed all-TODO snapshot.
+- [docs/COMMIT-TRAIN-JANUARY.md](docs/COMMIT-TRAIN-JANUARY.md) — the armed January train (C-0101,
+  day 60): all 31 rows C-0101…C-0131 armed row-for-row VERBATIM from [docs/ROADMAP-2027.md](docs/ROADMAP-2027.md)'s
+  January table — drift, invention, or reordering goes red in `lib/__tests__/january-train.test.ts`,
+  which also re-derives the 47 lit / 12 dark census and the day-60/90 arithmetic from
+  `git log origin/main` and pins the January ledger extension to December's integrity bar; all-TODO
+  snapshot, statuses live in the ledger, zero spend.
 - [docs/ROADMAP-YEAR-END.md](docs/ROADMAP-YEAR-END.md) / [docs/ROADMAP-V2.md](docs/ROADMAP-V2.md)
   / [docs/ROADMAP.md](docs/ROADMAP.md) — the calendars the train burns.
 - [docs/CASE-STUDIES/](docs/CASE-STUDIES/) — five studies: dispatcher
