@@ -210,6 +210,11 @@ keys sourced from `~/secrets/*.env` — never in git.
   which also re-derives the 47 lit / 12 dark census and the day-60/90 arithmetic from
   `git log origin/main` and pins the January ledger extension to December's integrity bar; all-TODO
   snapshot, statuses live in the ledger, zero spend.
+- [docs/STREAK-2027.md](docs/STREAK-2027.md) — the streak ledger, day 61 (C-0102): the daily
+  lit/dark counter made STANDING — arithmetic decided in code by `lib/streak.ts`, the 2026 twelve
+  held as a fixed-window fact the guard refuses to relit, and 2027 re-derived from
+  `git log origin/main` at every run (`lib/__tests__/streak.test.ts`), never remembered;
+  the pending day belongs to `git ls-remote`, printed after the push, never before.
 - [docs/ROADMAP-YEAR-END.md](docs/ROADMAP-YEAR-END.md) / [docs/ROADMAP-V2.md](docs/ROADMAP-V2.md)
   / [docs/ROADMAP.md](docs/ROADMAP.md) — the calendars the train burns.
 - [docs/CASE-STUDIES/](docs/CASE-STUDIES/) — five studies: dispatcher
